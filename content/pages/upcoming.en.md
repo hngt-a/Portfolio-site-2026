@@ -5,91 +5,19 @@ lang: "en"
 notion_id: "2e8832b772138063a558fd7df03a26a0"
 ---
 
-## 個展「**未体――遡行メディア論：人間の捻転」**
-**TAV GALLERY, 東京**
+## Special Exhibition “Who Decides What This Body Is?”
+“Ergonomic Embryo - Holotype”
+NTT InterCommunication Center [ICC]
 
-![|624](page-upcoming-en/01.jpg)
+![|520](upcoming/icc-2026-a4.jpg)
 
-名称：花形槙 個展「未体――遡行メディア論：人間の捻転」
-会期：8月7日 (金) – 8月23日 (日)
-会場：TAV GALLERY（東京都港区西麻布2-7-5 ハウス西麻布4F）[080-1231-1112]
-時間：13:00 – 20:00
-休廊：月曜、火曜、水曜
+Dates: December 5, 2026–March 7, 2027
+Venue: NTT InterCommunication Center [ICC] Gallery A
+Hours: 11:00am–6:00pm (Admission until 30 minutes before closing)
+Closed: Mondays (If Monday is a holiday, then Tuesday), The year-end and New Year Holidays (December 28 to January 4), Maintenance day (February 14)
+Artists: IKEZOE Shun, KOMIYA Lisa Marina, HANAGATA Shin, Hiwa K, FUKUHARA Shiho
 
-<https://tavgallery.com/hanagatashin/>
-
-&nbsp;
-
-&nbsp;
-
-## 中澤ふくみ＋花形槙＋安田伸裕
-「余剰肢回路／Extra Limb Circuit」
-京都芸術センター
-
-![|624](page-upcoming-en/02.jpg)
-
-中澤ふくみ＋花形槙＋安田伸裕
-「余剰肢回路／Extra Limb Circuit」
-
-2026年8月1日(土)—8月23日(日)
-京都芸術センター ギャラリー南
-グループ展「飛光、飛光」内
-
-イベント：
-8月1日(土) 14:00—17:00
-「余剰肢の初装着・リハビリテーション」
-8月22日(日) 14:00—17:00
-「余剰肢の最終リハビリテーション」（終了後アフタートーク）
-
-プロジェクト概要: <https://www.instagram.com/p/DbVwY9OE8my/>
-
-グループ展概要（京都芸術センター）: <https://www.kac.or.jp/events/260625/>
-
-&nbsp;
-
-&nbsp;
-
-## ARS ELECTRONICA 2026: “Negotiating Humanity”
-Prize Winners Exhibition
-《CHIMERIA》
-LENTOS Kunstmuseum Linz
-
-![](page-upcoming-en/03.png)
-
-**Title:** *NEGOTIATING HUMANITY — Prix Ars Electronica & S+T+ARTS Prize Winners Exhibition*
-**Dates:** September 9 (Wed) – September 13 (Sun), 2026
-**Venue:** LENTOS Kunstmuseum Linz (Ernst-Koref-Promenade 1, 4020 Linz, Austria)
-**Hours:** TBA (to be announced on the festival website from mid-August)
-
-<https://ars.electronica.art/negotiatinghumanity/en/highlights/>
-
-&nbsp;
-
-&nbsp;
-
-## 舞台芸術祭「秋の隕石2026東京」
-《エルゴノミクス胚》
-東京芸術劇場シアターイースト
-
-![](page-upcoming-en/04.jpg)
-
-日程（会期）
-2026年10月29日（木）〜11月01日（日）
-
-日時・開演時間・補足
-10月29日（木）18:30
-10月30日（金）18:30
-10月31日（土）14:30
-11月1日（日）14:30
-
-会場
-東京芸術劇場 シアターイースト
-
-<https://autumnmeteorite.jp/ja/2026/program/ergonomic_embryo>
-
-&nbsp;
-
-&nbsp;
+<https://www.ntticc.or.jp/en/exhibitions/2026/who-decides-what-this-body-is/>
 
 &nbsp;
 
@@ -101,25 +29,17 @@ LENTOS Kunstmuseum Linz
 
 ## PAST
 
-## Solo Performance: 
-“Ergonomic Embryo” (CultureHub, NYC)
-
-![](page-upcoming-en/05.jpg)
-
-#### June 9-10 7pm
-at CultureHub based at La MaMa
-
-Free with RSVP:
-<https://www.eventbrite.com/e/ergonomic-embryo-by-shin-hanagata-tickets-1990188035990>
-
----
-
 Archives
 
 #### 2026
 
-| 6.3 - 6.5 | [DEMO FESTIVAL　NEW INC](https://www.demofestival.org/presenters/shin-hanagata) |
+| 10.29 - 11.1 | [舞台芸術祭「秋の隕石2026東京」《エルゴノミクス胚》　東京芸術劇場シアターイースト](https://autumnmeteorite.jp/ja/2026/program/ergonomic_embryo) |
 | --- | --- |
+| 9.9 - 9.13 | [Ars Electronica 2026「Negotiating Humanity」Prize Winners Exhibition《CHIMERIA》　LENTOS Kunstmuseum Linz](https://ars.electronica.art/negotiatinghumanity/en/highlights/) |
+| 8.7 - 8.23 | [個展「未体――遡行メディア論：人間の捻転」　TAV GALLERY](https://tavgallery.com/hanagatashin/) |
+| 8.1 - 8.23 | [中澤ふくみ＋花形槙＋安田伸裕「余剰肢回路／Extra Limb Circuit」グループ展「飛光、飛光」内　京都芸術センター](https://www.kac.or.jp/events/260625/) |
+| 6.9 - 6.10 | [Solo Performance “Ergonomic Embryo”　CultureHub, NYC](https://www.eventbrite.com/e/ergonomic-embryo-by-shin-hanagata-tickets-1990188035990) |
+| 6.3 - 6.5 | [DEMO FESTIVAL　NEW INC](https://www.demofestival.org/presenters/shin-hanagata) |
 | 5.8 - 6.20 | [NYC滞在　WAN Art & Tech Global Network](https://www.w-a-n-art.net/ja/member/hanagata-shin/) |
 | 5.3 - 5.5 | [DAT合宿参加　YCAM](https://www.w-a-n-art.net/ja/) |
 | 4.18 - 19 | [倉田翠「娑婆 身体表現クラブ」出演　まつもと市民芸術館](https://www.mpac.jp/event/42596/) |
