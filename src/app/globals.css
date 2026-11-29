@@ -221,7 +221,7 @@ a:hover {
 .md-body figcaption { font-size: 14px; opacity: 0.8; padding-top: 6px; line-height: 1.4; }
 .md-body a { color: white !important; text-decoration: underline; }
 .md-body a:hover { color: black !important; text-decoration: none; }
-.md-body td a, .md-body th a { text-decoration: none; }
+.md-body a:not(:hover) { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(255,255,255,0.45); text-underline-offset: 4px; }
 .md-body table { border-collapse: collapse; margin: 0.8em 0; width: 100%; }
 .md-body td, .md-body th { font-size: 12.5pt !important; padding: 0.3em 0.5em !important; vertical-align: top; text-align: left; line-height: 1.6 !important; }
 .md-body .md-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.2em 0; }
