@@ -43,7 +43,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### 助成
 
-| 2026 | セゾンフェロー I |
+| 2026 | [セゾンフェロー I](https://www.saison.or.jp/wordpress/wp-content/uploads/2026/04/26_programs.pdf) |
 | --- | --- |
 | 2025 | [クマ財団 クリエイター奨学金 活動支援](https://kuma-foundation.org/student/shin-hanagata/) |
 | 2024 | [文化庁メディア芸術クリエイター育成支援事業 発表支援プログラム](https://creators.j-mediaarts.bunka.go.jp/project/chimeria) |
@@ -68,7 +68,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2026 | [個展「未体——遡行メディア論：人間の捻転」｜TAV GALLERY（東京）](https://tavgallery.com/hanagatashin/) |
 | --- | --- |
 | 2025 | [舞台芸術祭「秋の隕石2025東京」《エルゴノミクス胚・プロトセル》｜東京芸術劇場アトリエウエスト（東京）](https://autumnmeteorite.jp/ja/2025/program/ergonomicembryo) |
-| 2025 | [個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京）](https://xsrnvirz.org/) |
+| 2025 | [個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京）](https://7768697465686f757365.com/) |
 | 2024 | [TOKAS OPENSITE 8《A Garden of Prosthesis》｜トーキョーアーツアンドスペース本郷（東京）](https://www.tokyoartsandspace.jp/archive/exhibition/2024/20240202-7258.html) |
 | 2024 | [個展「A Garden of Prosthesis/Thanatosis」｜Token Art Center（東京）](https://token-artcenter.com/archive/27_hanagata) |
 
@@ -87,12 +87,12 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2025 | [SCOOL Experimental Lab vol.1｜三鷹SCOOL（三鷹）](https://scool.jp/event/20250907/) |
 | 2024 | [pito Experiment 01: わたしは他者をどうわかるのか｜Murasaki Penguin Project（横浜）](https://www.mpptotsuka.com/event/pito-experiment-ws/) |
 | 2024 | [アートサイト神津島｜神津島](https://s-class-k.com/cate/artsite/) |
-| 2024 | 6okken芸術祭「ダイロッカン」｜森と湖の楽園（河口湖） |
+| 2024 | [6okken芸術祭「ダイロッカン」｜森と湖の楽園（河口湖）](https://artscape.jp/article/9261/) |
 | 2024 | [Stilllive: Kinetic Net｜クリエイティブセンター大阪](https://www.stilllive.org/2024) |
 | 2024 | [Artists’ Fair Kyoto｜京都新聞ビル地下](https://artists-fair.kyoto/2024/artists/shin-hanagata/) |
 | 2023 | [MOTアニュアル 2023: シナジー、創造と生成のあいだ｜東京都現代美術館](https://www.mot-art-museum.jp/exhibitions/mot-annual-2023/) |
-| 2023 | わたしのからだは心になる?｜SusHi Tech Tokyo |
-| 2023 | [MIND TRAIL 2023｜奈良県奥大和](https://mindtrail.okuyamato.jp/) |
+| 2023 | [わたしのからだは心になる?｜SusHi Tech Tokyo](https://bijutsutecho.com/magazine/news/report/27712) |
+| 2023 | [MIND TRAIL 2023｜奈良県奥大和](https://mindtrail.okuyamato.jp/2023/wp/exhibit/shimokitayama_shin_hanagata_01/) |
 | 2023 | [Taipei Arts Festival 2023: Dancing Ecosystems｜Taipei Performing Arts Center（台北, 台湾）](https://tpac.org.taipei/festival-taipei/2023/program/410) |
 | 2023 | [EASTEAST_TOKYO 2023, VSP Program｜科学技術館](https://easteast.org/2023/programme/1256/) |
 | 2022 | [CAF賞2022｜代官山ヒルサイドテラス](https://gendai-art.org/caf_single/caf2022/) |

@@ -33,7 +33,7 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 | 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ Category, Award of Distinction](https://calls.ars.electronica.art/2026/prix/winners/24833/) |
 | --- | --- |
-| 2026 | Saison Fellow I |
+| 2026 | [Saison Fellow I](https://www.saison.or.jp/wordpress/wp-content/uploads/2026/04/26_programs.pdf) |
 | 2025 | [WAN: Art & Tech Creators Global Network, Agency for Cultural Affairs](https://www.w-a-n-art.net/en/member/hanagata-shin/) |
 | 2024 | [Project to Support the Nurturing of Media Arts Creators (Exhibition Support), Agency for Cultural Affairs](https://creators.j-mediaarts.bunka.go.jp/project/chimeria) |
 | 2023 | [Project to Support the Nurturing of Media Arts Creators (Production Support), Agency for Cultural Affairs](https://creators.j-mediaarts.bunka.go.jp/project/a-garden-of-prosthesis) |
@@ -47,7 +47,7 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 | 2025 | [Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2025/program/ergonomicembryo) |
 | --- | --- |
-| 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://xsrnvirz.org/) |
+| 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://7768697465686f757365.com/) |
 | 2024 | ["TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo)](https://www.tokyoartsandspace.jp/en/archive/exhibition/2024/20240202-7258.html) |
 | 2023 | ["MOT Annual 2023" (Museum of Contemporary Art Tokyo)](https://www.mot-art-museum.jp/en/exhibitions/mot-annual-2023/) |
 | 2023 | ["Taipei Arts Festival 2023" (Taipei Performing Arts Center)](https://tpac.org.taipei/en/festival-taipei/2023/program/410) |
