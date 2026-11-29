@@ -59,7 +59,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | --- | --- |
 | 2026 | [WAN: Art & Tech Creators Global Network（New York, US）｜文化庁](https://www.w-a-n-art.net/ja/member/hanagata-shin/) |
 | 2023 | [Asian Performing Arts Camp（東京）｜東京芸術劇場](https://www.geigeki.jp/performance/t348-4/) |
-| 2022 | [ADAM Residency Program（台北, 台湾）｜Taipei Performing Arts Center + 京都芸術センター](https://www.kac.or.jp/events/%e3%82%a2%e3%83%bc%e3%83%86%e3%82%a3%e3%82%b9%e3%83%88%e3%83%bb%e3%82%a4%e3%83%b3%e3%83%bb%e3%83%ac%e3%82%b8%e3%83%87%e3%83%b3%e3%82%b92022%e6%88%90%e6%9e%9c%e7%99%ba%e8%a1%a8%e4%bc%9a%ef%bc%9a/) |
+| 2022 | [ADAM Residency Program（台北, 台湾）｜Taipei Performing Arts Center + 京都芸術センター](https://drive.google.com/file/d/1AToXzUU9IjurMqRgEkV7WrWAgoXsXoON/view) |
 
 &nbsp;
 
