@@ -8,7 +8,7 @@ notion_id: "2e8832b772138063a558fd7df03a26a0"
 ## 個展「**未体――遡行メディア論：人間の捻転」**
 **TAV GALLERY, 東京**
 
-![](page-upcoming-en/01.jpg)
+![|624](page-upcoming-en/01.jpg)
 
 名称：花形槙 個展「未体――遡行メディア論：人間の捻転」
 会期：8月7日 (金) – 8月23日 (日)
@@ -18,11 +18,15 @@ notion_id: "2e8832b772138063a558fd7df03a26a0"
 
 <https://tavgallery.com/hanagatashin/>
 
+&nbsp;
+
+&nbsp;
+
 ## 中澤ふくみ＋花形槙＋安田伸裕
 「余剰肢回路／Extra Limb Circuit」
 京都芸術センター
 
-![](page-upcoming-en/02.jpg)
+![|624](page-upcoming-en/02.jpg)
 
 中澤ふくみ＋花形槙＋安田伸裕
 「余剰肢回路／Extra Limb Circuit」
@@ -41,6 +45,10 @@ notion_id: "2e8832b772138063a558fd7df03a26a0"
 
 グループ展概要（京都芸術センター）: <https://www.kac.or.jp/events/260625/>
 
+&nbsp;
+
+&nbsp;
+
 ## ARS ELECTRONICA 2026: “Negotiating Humanity”
 Prize Winners Exhibition
 《CHIMERIA》
@@ -54,6 +62,10 @@ LENTOS Kunstmuseum Linz
 **Hours:** TBA (to be announced on the festival website from mid-August)
 
 <https://ars.electronica.art/negotiatinghumanity/en/highlights/>
+
+&nbsp;
+
+&nbsp;
 
 ## 舞台芸術祭「秋の隕石2026東京」
 《エルゴノミクス胚》
@@ -75,7 +87,17 @@ LENTOS Kunstmuseum Linz
 
 <https://autumnmeteorite.jp/ja/2026/program/ergonomic_embryo>
 
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 ---
+
+&nbsp;
 
 ## PAST
 
@@ -107,4 +129,6 @@ Archives
 | 1.23 -24 | [pitoパフォーマンスイベント「In Franken Case,」おぐセンター](https://pitoinfrankencase.peatix.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnyaCWLbX3UfBM8u2XGettoBKSJlmfJ96Xs0v-oiZ0x75oMU0bwDG_ljAfALY_aem_WO9mYrE2xCQaWjgVBDvmBQ) |
 | 1.20 | [「牢 vol.3」by 芳賀菜々花　新宿WHITEHOUSE](https://www.instagram.com/p/DTfhv4dk7ga/) |
 | 1.4 | [ハイパー・テクスチャ・リンク #1.5　三鷹SCOOL](https://scool.jp/event/20260104/) |
+
+&nbsp;
 

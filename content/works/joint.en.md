@@ -27,6 +27,8 @@ notion_id: "2e8832b772138051980ed23ea6fdba0d"
 
 ---
 
+&nbsp;
+
 ![](joint-en/06.jpg)
 
 ![](joint-en/07.jpg)
@@ -36,4 +38,6 @@ notion_id: "2e8832b772138051980ed23ea6fdba0d"
 ![](joint-en/09.jpg)
 
 ---
+
+&nbsp;
 

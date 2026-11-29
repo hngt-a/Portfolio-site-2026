@@ -13,6 +13,8 @@ notion_id: "2e8832b7721380119981ef17d0ef4efd"
 
 https://www.youtube.com/embed/B7U_7kTxUWA?rel=0
 
+&nbsp;
+
 In our technologically accelerated capitalist society, algorithms reduce the human body to an "exchangeable module" within the global workflow. In Gesture and Speech, André Leroi-Gourhan defines humanity by upright bipedal posture. However, he also foresaw the advance of automation would eventually forces us "to cease being Sapiens and to become something else."
 
 CHIMERIA is an experimental bodily practice that, through a "twisting" appropriation of technology, dismantles the body schema of Homo sapiens and enables its rebirth as a new life form: the Chimera.
@@ -23,6 +25,8 @@ The so-called "volunteers" who seek a new body were recruited through a publicly
 While this domain was open to outsiders, anyone who wished to observe its ecology had to "imitate" the environment and become part of it. There, the established "normal" social system was no longer absolute. From the Chimera's perspective, it is the upright biped human who is relativized as a "strange creature."
 
 CHIMERIA is a quiet revolution against capitalist productivity and the principle of biological selection. It demonstrates that the body and the system we believe to be absolute can be readily dismantled by remarkably simple technology. In doing so, this practice brings into being a temporary yet undeniable other world. This other world would "demote" the reality we understand as singular and absolute into one of the countless possible realities.
+
+&nbsp;
 
 ![A Drawing of Rebirth](chimeria-en/01.jpg)
 
@@ -52,7 +56,7 @@ CHIMERIA is a quiet revolution against capitalist productivity and the principle
 
 ### Reconstruction of the Environment
 
-![](chimeria-en/11.jpg)
+![|528](chimeria-en/11.jpg)
 
 ![](chimeria-en/12.jpg)
 

@@ -55,7 +55,8 @@ async function render(rm, id, slug, depth, ctx) {
   const t = rt(b.properties?.title)
   switch (b.type) {
     case 'page': return depth===0 ? await kids('') : `${ind}- [${t}]\n`
-    case 'text': return `${ind}${t}\n\n` + await kids(ind)
+    // 空の段落は Notion では空白行として見えている＝残す
+    case 'text': return (t.trim() ? `${ind}${t}\n\n` : `&nbsp;\n\n`) + await kids(ind)
     // 見出しにも子がある（開閉できる見出し）＝子も書き出す
     case 'header': return `## ${t}\n\n` + await kids('')
     case 'sub_header': return `### ${t}\n\n` + await kids('')
@@ -80,7 +81,9 @@ async function render(rm, id, slug, depth, ctx) {
       try {
         const n = String(++ctx.n.i).padStart(2,'0')
         const f = await dl(src, path.join(IMG, slug), n)
-        return `![${cap}](${slug}/${f})\n${cap?`*${cap}*\n`:''}\n`
+        // 幅を指定した画像は Obsidian の書き方（![説明|幅](ファイル)）で残す
+        const w = b.format?.block_width && !b.format?.block_full_width && !b.format?.block_page_width ? `|${Math.round(b.format.block_width)}` : ''
+        return `![${cap}${w}](${slug}/${f})\n\n`
       } catch (e) { report.push(`${slug}: image download failed ${id} ${e.message} ${src.slice(0,80)}`); return `![${cap}](${src})\n\n` }
     }
     case 'video': case 'embed': case 'bookmark': {

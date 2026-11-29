@@ -5,9 +5,11 @@ lang: "en"
 notion_id: "2e9832b7721380e59901eef101c18656"
 ---
 
-
+&nbsp;
 
 ![Profile photo by Takuto Ohta](page-cv-en/01.jpg)
+
+&nbsp;
 
 ## Shin Hanagata
 
@@ -17,11 +19,15 @@ The core of his practice lies in the process of bodily mutation, starting with h
 
 Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PRIX ARS ELECTRONICA 2026 (2026), appointed as a Saison Fellow I (2026-2027), selected for Forbes 30 Under 30 Japan (2023) and the New Face Award of Art Division at the 25th Japan Media Arts Festival (2022). Major presentations include the solo exhibition CHIMERIA I (WHITEHOUSE Shinjuku), the performing arts festival Autumn Meteor 2025 Tokyo (Tokyo Metropolitan Theatre), MOT Annual (Museum of Contemporary Art Tokyo), and Taipei Arts Festival(Taipei Performing Arts Center). His practice relentlessly transgresses the borders of contemporary art, media art, and performing arts.
 
+&nbsp;
+
 #### Education
 
 | 2022 | MFA in Information Design, Tama Art University Graduate School |
 | --- | --- |
 | 2020 | BA in Environment and Information Studies, Keio University |
+
+&nbsp;
 
 #### Grants & Awards
 
@@ -35,6 +41,8 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 | 2022 | 25th Japan Media Arts Festival, Art Division, New Face Award |
 | 2022 | ADAM Residency Program (Taipei Performing Arts Center + Kyoto Art Center) |
 
+&nbsp;
+
 #### Selected Exhibitions & Performances
 
 | 2025 | Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre) |
@@ -43,6 +51,8 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 | 2024 | "TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo) |
 | 2023 | "MOT Annual 2023" (Museum of Contemporary Art Tokyo) |
 | 2023 | "Taipei Arts Festival 2023" (Taipei Performing Arts Center) |
+
+&nbsp;
 
 #### Critique in English
 

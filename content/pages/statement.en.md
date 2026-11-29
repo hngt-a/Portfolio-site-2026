@@ -19,6 +19,8 @@ From all the apples coming before
 
 …
 
+&nbsp;
+
 Short-form videos that loop in my mind like a tinnitus—-every time I’m conscious of myself watching them, I realize that I’m just a module incorporated in the system. My eyes, my hands, and my entire nervous system, which were formed over the past 3.5 billion years, exist only to perceive short-form videos and to scroll the screen.
 
 Now, I feel all the weight I bear and every chain I’m tied to. Shames, manners, labor, time, and gravity I have been wearing on myself, were not outcomes of my desire, but realities that were already built in since I was born.
@@ -105,6 +107,12 @@ The absolute reality that dominated us in every aspect, from birth until now, is
 “Twist” that body.
 
 And, “demote” this reality.
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 ---
 

@@ -7,6 +7,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 ![Profile photo by Takuto Ohta](page-cv-ja/01.jpg)
 
+&nbsp;
+
 #### 花形槙
 
 1995年東京都生まれ。テクノロジーと資本主義によって徹底的に規格化される「人間」というモジュールに対し、自らの肉体の構造や感覚器を再配線し、存在の変容を起こす「捻転（Twisting）」を実践する。
@@ -15,11 +17,17 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 主な受賞・助成に、「PRIX ARS ELECTRONICA 2026」Interactive Art+ 部門 Award of Distinction（2026）、「セゾンフェローI」（2026-2027）、「Forbes 30 Under 30 Japan」（2023）、「第25回文化庁メディア芸術祭」アート部門 新人賞（2022）など。主な発表に、舞台芸術祭「秋の隕石2025東京」（東京芸術劇場）、個展「技術的嵌合地帯－CHIMERIA」（新宿WHITEHOUSE）、「MOTアニュアル」（東京都現代美術館）、「Taipei Arts Festival」（Taipei Performing Arts Center）など。パフォーマンス、メディアアート、現代美術の領域を横断しながら活動を展開。
 
+&nbsp;
+
+&nbsp;
+
 #### 経歴
 
 | 2022 | 多摩美術大学大学院 美術研究科 デザイン専攻 情報デザイン研究領域 修了 |
 | --- | --- |
 | 2020 | 慶應義塾大学 環境情報学部 卒業 |
+
+&nbsp;
 
 #### 受賞
 
@@ -31,6 +39,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2021 | CAF賞2021 岩渕貞哉審査員賞 |
 | 2019 | 第22回 文化庁メディア芸術祭 アート部門 審査員推薦作品 |
 
+&nbsp;
+
 #### 助成
 
 | 2026 | セゾンフェロー I |
@@ -41,6 +51,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2021 | 第5期 クマ財団 クリエイター奨学金 |
 | 2020 | 第4期 クマ財団 クリエイター奨学金  |
 
+&nbsp;
+
 #### レジデンス・プログラム
 
 | 2026 | Belluard Bollwerk Festival, Watch&Talk（Fribourg, Switzerland） |
@@ -48,6 +60,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2026 | WAN: Art & Tech Creators Global Network（New York, US）｜文化庁 |
 | 2023 | Asian Performing Arts Camp（東京）｜東京芸術劇場 |
 | 2022 | ADAM Residency Program（台北, 台湾）｜Taipei Performing Arts Center + 京都芸術センター |
+
+&nbsp;
 
 #### 個展・パフォーマンス
 
@@ -57,6 +71,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2025 | 個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京） |
 | 2024 | TOKAS OPENSITE 8《A Garden of Prosthesis》｜トーキョーアーツアンドスペース本郷（東京） |
 | 2024 | 個展「A Garden of Prosthesis/Thanatosis」｜Token Art Center（東京） |
+
+&nbsp;
 
 #### グループ展・パフォーマンス
 
@@ -92,6 +108,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2021 | BECV.jp｜website by 石橋友也 |
 | 2019 | アジアデジタルアート大賞受賞者展｜福岡アジア美術館 |
 
+&nbsp;
+
 #### レクチャー・トーク
 
 | 2024 | 講座「死なずに死んでみる」—生き延びるためのパフォーマンスの立ち上げ方（全7回）｜神保町PARA |
@@ -103,10 +121,14 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2023 | 「78th metaPhorestセミナー」ゲストレクチャー |
 | 2022 | 東京藝術大学AMC開設授業「メディア特論-04」トークセッション 大日方伸 + 中山晃子 + 花形 槙｜東京藝術大学陳列館 |
 
+&nbsp;
+
 #### 出演
 
 | 2026 | 倉田翠「娑婆 身体表現クラブ」｜まつもと市民芸術館 |
 | --- | --- |
+
+&nbsp;
 
 #### 批評・掲載記事
 
@@ -121,4 +143,6 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2024 | [アーティストの草野絵美さんと花形槙さんに聞く、「リアルとバーチャルは正反対にあるわけじゃない」。｜FUTURE IS NOW](https://fin.miraiteiban.jp/taikansuru_03/) |
 | 2021 | [【イベントレポート】オンライントークセッション《「人間」のやめ方》｜ダンス井戸端会議](https://idobata.space/article/607/) |
 | 2020 | [身体拡張によって、人間の意識と価値観がどう変わっていくのかを探求する。〜4期生インタビュー Vol.11　花形 槙さん〜｜クマ財団](https://kuma-foundation.org/news/3287/) |
+
+&nbsp;
 

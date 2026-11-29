@@ -19,6 +19,8 @@ This visceral sensation is the joy of being thrust into an entirely new Umwelt (
 
 Furthermore, as these "reborn" bodies confront the inconveniences of the physical world, the urban environment around us is relativized—revealed as a civilization constructed solely by and for "humans with eyes in their heads."
 
+&nbsp;
+
 ![](stillhuman-en/01.jpg)
 
 ![](stillhuman-en/02.jpg)
@@ -44,4 +46,6 @@ Furthermore, as these "reborn" bodies confront the inconveniences of the physica
 ![](stillhuman-en/12.jpg)
 
 ![](stillhuman-en/13.jpg)
+
+&nbsp;
 

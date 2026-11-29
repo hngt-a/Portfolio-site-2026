@@ -18,8 +18,12 @@ export function renderMarkdown(src: string, imageUrl: (p: string) => string): st
     marked.use({
         renderer: {
             image({ href, text }: Tokens.Image) {
-                const cap = text ? `<figcaption>${esc(text)}</figcaption>` : ''
-                return `<figure><img src="${esc(imageUrl(href))}" alt="${esc(text || '')}" loading="lazy" />${cap}</figure>`
+                // Obsidian の書き方 ![説明|幅](ファイル) の幅を受ける
+                const m = (text || '').match(/^(.*?)\|(\d+)$/)
+                const alt = m ? m[1] : text || ''
+                const style = m ? ` style="max-width:${m[2]}px"` : ''
+                const cap = alt ? `<figcaption>${esc(alt)}</figcaption>` : ''
+                return `<figure${style}><img src="${esc(imageUrl(href))}" alt="${esc(alt)}" loading="lazy" />${cap}</figure>`
             },
             paragraph(token: Tokens.Paragraph) {
                 const raw = token.raw.trim()
