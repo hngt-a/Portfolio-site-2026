@@ -97,7 +97,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2023 | EASTEAST_TOKYO 2023, VSP Program｜科学技術館 |
 | 2022 | CAF賞2022｜代官山ヒルサイドテラス |
 | 2022 | アーティストインレジデンス成果発表パフォーマンス｜京都芸術センター |
-| 2022 | 第25回文化庁メディア芸術祭｜日本未来科学館 |
+| 2022 | 第25回文化庁メディア芸術祭｜日本科学未来館 |
 | 2022 | 擬風景展｜東京藝術大学 陳列館 |
 | 2022 | KUMA EXHIBITION 2022｜ANB Tokyo |
 | 2022 | Stilllive: Performance Art Summit Tokyo｜ゲーテインスティトゥート東京 |
@@ -136,8 +136,8 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | --- | --- |
 | 2026 | [活動支援生インタビュー Vol.76 花形 槙 『自らを「規定する世界」につま先で立ち、もう片足で捻り転じて、正気を保つ』｜クマ財団](https://kuma-foundation.org/news/13784/) |
 | 2025 | [青山新｜花形槙『エルゴノミクス胚・プロトセル』（前編・後編）｜artscape](https://artscape.jp/article/55603/) |
-| 2025 | [山﨑健太｜花形槙『エルゴノミクス胚・プロトセル》』｜artscape](https://artscape.jp/article/57083/) |
-| 2025 | [曽布川祐｜花形慎＋吉田萌《ハイパー・テクスチャー・リンク》　2025.9.7 ＠三鷹SCOOL](https://note.com/oiraperu/n/n634621bbd7e6) |
+| 2025 | [山﨑健太｜花形槙『エルゴノミクス胚・プロトセル』｜artscape](https://artscape.jp/article/57083/) |
+| 2025 | [曽布川祐｜花形槙＋吉田萌《ハイパー・テクスチャー・リンク》　2025.9.7 ＠三鷹SCOOL](https://note.com/oiraperu/n/n634621bbd7e6) |
 | 2025 | [石川祥伍｜これは人間ではない。では何か？：花形槙『A Garden of Prosthesis』評｜だえん](https://note.com/ars_ellipsis/n/n4ac7a800f7ed) |
 | 2025 | [青山新｜《技術的嵌合地帯──CHIMERIA》嵌合検査｜artscape](https://artscape.jp/article/28725/) |
 | 2024 | [アーティストの草野絵美さんと花形槙さんに聞く、「リアルとバーチャルは正反対にあるわけじゃない」。｜FUTURE IS NOW](https://fin.miraiteiban.jp/taikansuru_03/) |

@@ -56,7 +56,7 @@ https://www.youtube.com/embed/AH2RtwgXlfg?rel=0
 ### Credit
 
 #### Ergonomic Embryo - Protocell, Autumn Meteorite 2025 Tokyo
-Atelier West, Tokyo Metropolitan Theater, Tokyo, Japan
+Atelier West, Tokyo Metropolitan Theatre, Tokyo, Japan
 2025 Nov 1st-3rd
 
 Artist: Shin Hanagata
@@ -72,7 +72,6 @@ Sound: Rench Kee
 Light: Namiko Watanabe
 Stage Manager: Shinri Takahashi
 Technical Support: JACKSON kaki
-Assistant Engineer: Chihiro Igarashi
 Assistant Staff: Miyu Kameda, Kanon Yunoki, Ayumi Yoshikawa
 Recording Director: Hibiki Miyazawa (COG WORKS)
 Documentation Photos: Azusa Yamaguchi
