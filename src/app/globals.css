@@ -206,7 +206,7 @@ a:hover {
 }
 /* --- Markdown 本文（content/ から描く。旧 Notion の見た目に合わせる） --- */
 .md-body { width: 100%; }
-.md-body p, .md-body li { font-size: 11.5pt !important; line-height: 1.6; margin-bottom: 0.7em; }
+.md-body p, .md-body li { font-size: 12.5pt !important; line-height: 1.85; margin-bottom: 0.7em; }
 .md-body h2 { font-size: 30px; line-height: 1.3; margin: 1.1em 0 0.2em; font-weight: 600; }
 .md-body h3 { font-size: 24px; line-height: 1.3; margin: 1em 0 0.2em; font-weight: 600; }
 .md-body h4 { font-size: 17.6px; line-height: 1.3; margin: 1em 0 0.2em; font-weight: 600; }
@@ -221,14 +221,15 @@ a:hover {
 .md-body figcaption { font-size: 14px; opacity: 0.8; padding-top: 6px; line-height: 1.4; }
 .md-body a { color: white !important; text-decoration: underline; }
 .md-body table { border-collapse: collapse; margin: 0.8em 0; width: 100%; }
-.md-body td, .md-body th { font-size: 11.5pt; padding: 0.25em 0.5em !important; vertical-align: top; text-align: left; line-height: 1.35 !important; }
+.md-body td, .md-body th { font-size: 12.5pt; padding: 0.3em 0.5em !important; vertical-align: top; text-align: left; line-height: 1.6 !important; }
 .md-body .md-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.2em 0; }
 .md-body .md-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .md-body code { font-family: ui-monospace, monospace; }
 @media (max-width: 700px) {
-  .md-body p, .md-body li { font-size: 10pt !important; }
+  .md-body p, .md-body li { font-size: 11pt !important; }
+  .md-body td, .md-body th { font-size: 11pt; }
 }
 .md-body th { font-weight: inherit; }
-.md-body td:first-child { white-space: nowrap; width: 1%; }
+.md-body td:first-child, .md-body th:first-child { white-space: nowrap; width: 1%; }
 .md-body table { table-layout: auto; }
 .md-body p, .md-body li, .md-body td, .md-body a { overflow-wrap: anywhere; }
