@@ -31,26 +31,26 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 #### Grants & Awards
 
-| 2026 | PRIX ARS ELECTRONICA 2026, Interactive Art+ Category, Award of Distinction |
+| 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ Category, Award of Distinction](https://calls.ars.electronica.art/2026/prix/winners/24833/) |
 | --- | --- |
 | 2026 | Saison Fellow I |
-| 2025 | WAN: Art & Tech Creators Global Network, Agency for Cultural Affairs |
-| 2024 | Project to Support the Nurturing of Media Arts Creators (Exhibition Support), Agency for Cultural Affairs |
-| 2023 | Project to Support the Nurturing of Media Arts Creators (Production Support), Agency for Cultural Affairs |
-| 2023 | Forbes 30 Under 30 Japan |
-| 2022 | 25th Japan Media Arts Festival, Art Division, New Face Award |
-| 2022 | ADAM Residency Program (Taipei Performing Arts Center + Kyoto Art Center) |
+| 2025 | [WAN: Art & Tech Creators Global Network, Agency for Cultural Affairs](https://www.w-a-n-art.net/en/member/hanagata-shin/) |
+| 2024 | [Project to Support the Nurturing of Media Arts Creators (Exhibition Support), Agency for Cultural Affairs](https://creators.j-mediaarts.bunka.go.jp/project/chimeria) |
+| 2023 | [Project to Support the Nurturing of Media Arts Creators (Production Support), Agency for Cultural Affairs](https://creators.j-mediaarts.bunka.go.jp/project/a-garden-of-prosthesis) |
+| 2023 | [Forbes 30 Under 30 Japan](https://forbesjapan.com/feat/30under30/2023/honorees/?cat=ass) |
+| 2022 | [25th Japan Media Arts Festival, Art Division, New Face Award](https://www.bunka.go.jp/j-mediaarts-festival/en/award/single/uber-existence/index-2.html) |
+| 2022 | [ADAM Residency Program (Taipei Performing Arts Center + Kyoto Art Center)](https://www.kac.or.jp/en/events/%e3%82%a2%e3%83%bc%e3%83%86%e3%82%a3%e3%82%b9%e3%83%88%e3%83%bb%e3%82%a4%e3%83%b3%e3%83%bb%e3%83%ac%e3%82%b8%e3%83%87%e3%83%b3%e3%82%b92022%e6%88%90%e6%9e%9c%e7%99%ba%e8%a1%a8%e4%bc%9a%ef%bc%9a/) |
 
 &nbsp;
 
 #### Selected Exhibitions & Performances
 
-| 2025 | Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre) |
+| 2025 | [Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2025/program/ergonomicembryo) |
 | --- | --- |
-| 2025 | Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE) |
-| 2024 | "TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo) |
-| 2023 | "MOT Annual 2023" (Museum of Contemporary Art Tokyo) |
-| 2023 | "Taipei Arts Festival 2023" (Taipei Performing Arts Center) |
+| 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://xsrnvirz.org/) |
+| 2024 | ["TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo)](https://www.tokyoartsandspace.jp/en/archive/exhibition/2024/20240202-7258.html) |
+| 2023 | ["MOT Annual 2023" (Museum of Contemporary Art Tokyo)](https://www.mot-art-museum.jp/en/exhibitions/mot-annual-2023/) |
+| 2023 | ["Taipei Arts Festival 2023" (Taipei Performing Arts Center)](https://tpac.org.taipei/en/festival-taipei/2023/program/410) |
 
 &nbsp;
 

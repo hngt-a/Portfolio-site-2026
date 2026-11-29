@@ -31,13 +31,13 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### 受賞
 
-| 2026 | PRIX ARS ELECTRONICA 2026, Interactive Art+ 部門, Award of Distinction |
+| 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ 部門, Award of Distinction](https://calls.ars.electronica.art/2026/prix/winners/24833/) |
 | --- | --- |
-| 2023 | Forbes 30 Under 30 Japan |
-| 2022 | 第25回 文化庁メディア芸術祭 アート部門 新人賞 |
-| 2022 | CAF賞2022 優秀賞 |
-| 2021 | CAF賞2021 岩渕貞哉審査員賞 |
-| 2019 | 第22回 文化庁メディア芸術祭 アート部門 審査員推薦作品 |
+| 2023 | [Forbes 30 Under 30 Japan](https://forbesjapan.com/feat/30under30/2023/honorees/?cat=ass) |
+| 2022 | [第25回 文化庁メディア芸術祭 アート部門 新人賞](https://www.bunka.go.jp/j-mediaarts-festival/award/single/uber-existence/index.html) |
+| 2022 | [CAF賞2022 優秀賞](https://gendai-art.org/caf_single/caf2022/) |
+| 2021 | [CAF賞2021 岩渕貞哉審査員賞](https://gendai-art.org/caf_single/caf2021/) |
+| 2019 | [第22回 文化庁メディア芸術祭 アート部門 審査員推薦作品](https://www.bunka.go.jp/j-mediaarts-festival/award/single/paralogue/index.html) |
 
 &nbsp;
 
@@ -45,68 +45,68 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 | 2026 | セゾンフェロー I |
 | --- | --- |
-| 2025 | クマ財団 クリエイター奨学金 活動支援 |
-| 2024 | 文化庁メディア芸術クリエイター育成支援事業 発表支援プログラム |
-| 2023 | 文化庁メディア芸術クリエイター育成支援事業 創作支援プログラム |
-| 2021 | 第5期 クマ財団 クリエイター奨学金 |
-| 2020 | 第4期 クマ財団 クリエイター奨学金  |
+| 2025 | [クマ財団 クリエイター奨学金 活動支援](https://kuma-foundation.org/student/shin-hanagata/) |
+| 2024 | [文化庁メディア芸術クリエイター育成支援事業 発表支援プログラム](https://creators.j-mediaarts.bunka.go.jp/project/chimeria) |
+| 2023 | [文化庁メディア芸術クリエイター育成支援事業 創作支援プログラム](https://creators.j-mediaarts.bunka.go.jp/project/a-garden-of-prosthesis) |
+| 2021 | [第5期 クマ財団 クリエイター奨学金](https://kuma-foundation.org/student/shin-hanagata/) |
+| 2020 | [第4期 クマ財団 クリエイター奨学金](https://kuma-foundation.org/news/3287/) |
 
 &nbsp;
 
 #### レジデンス・プログラム
 
-| 2026 | Belluard Bollwerk Festival, Watch&Talk（Fribourg, Switzerland） |
+| 2026 | [Belluard Bollwerk Festival, Watch&Talk（Fribourg, Switzerland）](https://2026.belluard.ch/en/shows/watch-talk-2026) |
 | --- | --- |
-| 2026 | WAN: Art & Tech Creators Global Network（New York, US）｜文化庁 |
-| 2023 | Asian Performing Arts Camp（東京）｜東京芸術劇場 |
-| 2022 | ADAM Residency Program（台北, 台湾）｜Taipei Performing Arts Center + 京都芸術センター |
+| 2026 | [WAN: Art & Tech Creators Global Network（New York, US）｜文化庁](https://www.w-a-n-art.net/ja/member/hanagata-shin/) |
+| 2023 | [Asian Performing Arts Camp（東京）｜東京芸術劇場](https://www.geigeki.jp/performance/t348-4/) |
+| 2022 | [ADAM Residency Program（台北, 台湾）｜Taipei Performing Arts Center + 京都芸術センター](https://www.kac.or.jp/events/%e3%82%a2%e3%83%bc%e3%83%86%e3%82%a3%e3%82%b9%e3%83%88%e3%83%bb%e3%82%a4%e3%83%b3%e3%83%bb%e3%83%ac%e3%82%b8%e3%83%87%e3%83%b3%e3%82%b92022%e6%88%90%e6%9e%9c%e7%99%ba%e8%a1%a8%e4%bc%9a%ef%bc%9a/) |
 
 &nbsp;
 
 #### 個展・パフォーマンス
 
-| 2026 | 個展「未体——遡行メディア論：人間の捻転」｜TAV GALLERY（東京） |
+| 2026 | [個展「未体——遡行メディア論：人間の捻転」｜TAV GALLERY（東京）](https://tavgallery.com/hanagatashin/) |
 | --- | --- |
-| 2025 | 舞台芸術祭「秋の隕石2025東京」《エルゴノミクス胚・プロトセル》｜東京芸術劇場アトリエウエスト（東京） |
-| 2025 | 個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京） |
-| 2024 | TOKAS OPENSITE 8《A Garden of Prosthesis》｜トーキョーアーツアンドスペース本郷（東京） |
-| 2024 | 個展「A Garden of Prosthesis/Thanatosis」｜Token Art Center（東京） |
+| 2025 | [舞台芸術祭「秋の隕石2025東京」《エルゴノミクス胚・プロトセル》｜東京芸術劇場アトリエウエスト（東京）](https://autumnmeteorite.jp/ja/2025/program/ergonomicembryo) |
+| 2025 | [個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京）](https://xsrnvirz.org/) |
+| 2024 | [TOKAS OPENSITE 8《A Garden of Prosthesis》｜トーキョーアーツアンドスペース本郷（東京）](https://www.tokyoartsandspace.jp/archive/exhibition/2024/20240202-7258.html) |
+| 2024 | [個展「A Garden of Prosthesis/Thanatosis」｜Token Art Center（東京）](https://token-artcenter.com/archive/27_hanagata) |
 
 &nbsp;
 
 #### グループ展・パフォーマンス
 
-| 2026 | 《余剰肢回路／Extra Limb Circuit, Lap.1》グループ展「飛光、飛光」内｜京都芸術センター（京都） |
+| 2026 | [《余剰肢回路／Extra Limb Circuit, Lap.1》グループ展「飛光、飛光」内｜京都芸術センター（京都）](https://www.kac.or.jp/events/260625/) |
 | --- | --- |
-| 2026 | “Ergonomic Embryo”—NYC short version｜CultureHub（New York, US） |
-| 2026 | DEMO FESTIVAL｜NEW INC（New York, US） |
-| 2026 | やまなしメディア芸術アワード 2026｜GASBON METABOLISM（山梨） |
-| 2026 | Whenever Wherever Festival｜SHIBAURA HOUSE |
-| 2025 | STELARC/BUNSHIN: Split Body International Meetup in Tokyo 2025｜渋谷QWS（東京） |
-| 2025 | NEW PLATFORM: Alternative Asia｜Art Center NEW（横浜） |
-| 2025 | SCOOL Experimental Lab vol.1｜三鷹SCOOL（三鷹） |
-| 2024 | pito Experiment 01: わたしは他者をどうわかるのか｜Murasaki Penguin Project（横浜） |
-| 2024 | アートサイト神津島｜神津島 |
+| 2026 | [“Ergonomic Embryo”—NYC short version｜CultureHub（New York, US）](https://www.eventbrite.com/e/ergonomic-embryo-by-shin-hanagata-tickets-1990188035990) |
+| 2026 | [DEMO FESTIVAL｜NEW INC（New York, US）](https://www.demofestival.org/presenters/shin-hanagata) |
+| 2026 | [やまなしメディア芸術アワード 2026｜GASBON METABOLISM（山梨）](https://y-artaward.jp/2025/) |
+| 2026 | [Whenever Wherever Festival｜SHIBAURA HOUSE](https://bodyartslabo.com/wwf2026/event/showcase7/) |
+| 2025 | [STELARC/BUNSHIN: Split Body International Meetup in Tokyo 2025｜渋谷QWS（東京）](https://shibuya-qws.com/event/qws-academia1007) |
+| 2025 | [NEW PLATFORM: Alternative Asia｜Art Center NEW（横浜）](https://artcenter-new.jp/newplatform/) |
+| 2025 | [SCOOL Experimental Lab vol.1｜三鷹SCOOL（三鷹）](https://scool.jp/event/20250907/) |
+| 2024 | [pito Experiment 01: わたしは他者をどうわかるのか｜Murasaki Penguin Project（横浜）](https://www.mpptotsuka.com/event/pito-experiment-ws/) |
+| 2024 | [アートサイト神津島｜神津島](https://s-class-k.com/cate/artsite/) |
 | 2024 | 6okken芸術祭「ダイロッカン」｜森と湖の楽園（河口湖） |
-| 2024 | Stilllive: Kinetic Net｜クリエイティブセンター大阪 |
-| 2024 | Artists’ Fair Kyoto｜京都新聞ビル地下 |
-| 2023 | MOTアニュアル 2023: シナジー、創造と生成のあいだ｜東京都現代美術館 |
+| 2024 | [Stilllive: Kinetic Net｜クリエイティブセンター大阪](https://www.stilllive.org/2024) |
+| 2024 | [Artists’ Fair Kyoto｜京都新聞ビル地下](https://artists-fair.kyoto/2024/artists/shin-hanagata/) |
+| 2023 | [MOTアニュアル 2023: シナジー、創造と生成のあいだ｜東京都現代美術館](https://www.mot-art-museum.jp/exhibitions/mot-annual-2023/) |
 | 2023 | わたしのからだは心になる?｜SusHi Tech Tokyo |
-| 2023 | MIND TRAIL 2023｜奈良県奥大和 |
-| 2023 | Taipei Arts Festival 2023: Dancing Ecosystems｜Taipei Performing Arts Center（台北, 台湾） |
-| 2023 | EASTEAST_TOKYO 2023, VSP Program｜科学技術館 |
-| 2022 | CAF賞2022｜代官山ヒルサイドテラス |
-| 2022 | アーティストインレジデンス成果発表パフォーマンス｜京都芸術センター |
-| 2022 | 第25回文化庁メディア芸術祭｜日本科学未来館 |
-| 2022 | 擬風景展｜東京藝術大学 陳列館 |
-| 2022 | KUMA EXHIBITION 2022｜ANB Tokyo |
-| 2022 | Stilllive: Performance Art Summit Tokyo｜ゲーテインスティトゥート東京 |
+| 2023 | [MIND TRAIL 2023｜奈良県奥大和](https://mindtrail.okuyamato.jp/) |
+| 2023 | [Taipei Arts Festival 2023: Dancing Ecosystems｜Taipei Performing Arts Center（台北, 台湾）](https://tpac.org.taipei/festival-taipei/2023/program/410) |
+| 2023 | [EASTEAST_TOKYO 2023, VSP Program｜科学技術館](https://easteast.org/2023/programme/1256/) |
+| 2022 | [CAF賞2022｜代官山ヒルサイドテラス](https://gendai-art.org/caf_single/caf2022/) |
+| 2022 | [アーティストインレジデンス成果発表パフォーマンス｜京都芸術センター](https://www.kac.or.jp/events/%e3%82%a2%e3%83%bc%e3%83%86%e3%82%a3%e3%82%b9%e3%83%88%e3%83%bb%e3%82%a4%e3%83%b3%e3%83%bb%e3%83%ac%e3%82%b8%e3%83%87%e3%83%b3%e3%82%b92022%e6%88%90%e6%9e%9c%e7%99%ba%e8%a1%a8%e4%bc%9a%ef%bc%9a/) |
+| 2022 | [第25回文化庁メディア芸術祭｜日本科学未来館](https://www.bunka.go.jp/j-mediaarts-festival/about/archive/25th/index.html) |
+| 2022 | [擬風景展｜東京藝術大学 陳列館](https://amc.geidai.ac.jp/exhibition/gifukei/contents/) |
+| 2022 | [KUMA EXHIBITION 2022｜ANB Tokyo](https://kuma-foundation.org/exhibition2022/) |
+| 2022 | [Stilllive: Performance Art Summit Tokyo｜ゲーテインスティトゥート東京](https://www.stilllive.org/2022-1) |
 | 2021 | 16th Digital Art Festival Taipei｜Digital Art Center Taipei（オンライン） |
-| 2021 | CAF賞2021｜代官山ヒルサイドテラス |
-| 2021 | Agoraphobia｜隅田公園 by Token Art Center |
+| 2021 | [CAF賞2021｜代官山ヒルサイドテラス](https://gendai-art.org/caf_single/caf2021/) |
+| 2021 | [Agoraphobia｜隅田公園 by Token Art Center](https://token-artcenter.com/pr/agoraphobia.html) |
 | 2021 | 肉体逃走合宿｜新大久保のアパートの一室, 神楽坂F/Actory（自主企画） |
-| 2021 | BECV.jp｜website by 石橋友也 |
-| 2019 | アジアデジタルアート大賞受賞者展｜福岡アジア美術館 |
+| 2021 | [BECV.jp｜website by 石橋友也](https://becv.jp/20210123/) |
+| 2019 | [アジアデジタルアート大賞受賞者展｜福岡アジア美術館](https://adaa.jp/ja/winners/winners2018.html) |
 
 &nbsp;
 
@@ -132,7 +132,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### 出演
 
-| 2026 | 倉田翠「娑婆 身体表現クラブ」｜まつもと市民芸術館 |
+| 2026 | [倉田翠「娑婆 身体表現クラブ」｜まつもと市民芸術館](https://www.mpac.jp/event/42596/) |
 | --- | --- |
 
 &nbsp;
