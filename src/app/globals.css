@@ -221,13 +221,13 @@ a:hover {
 .md-body figcaption { font-size: 14px; opacity: 0.8; padding-top: 6px; line-height: 1.4; }
 .md-body a { color: white !important; text-decoration: underline; }
 .md-body table { border-collapse: collapse; margin: 0.8em 0; width: 100%; }
-.md-body td, .md-body th { font-size: 12.5pt; padding: 0.3em 0.5em !important; vertical-align: top; text-align: left; line-height: 1.6 !important; }
+.md-body td, .md-body th { font-size: 12.5pt !important; padding: 0.3em 0.5em !important; vertical-align: top; text-align: left; line-height: 1.6 !important; }
 .md-body .md-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.2em 0; }
 .md-body .md-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .md-body code { font-family: ui-monospace, monospace; }
 @media (max-width: 700px) {
   .md-body p, .md-body li { font-size: 11pt !important; }
-  .md-body td, .md-body th { font-size: 11.5pt; }
+  .md-body td, .md-body th { font-size: 11pt !important; }
 }
 .md-body th { font-weight: inherit; }
 .md-body td:first-child, .md-body th:first-child { white-space: nowrap; width: 1%; }
