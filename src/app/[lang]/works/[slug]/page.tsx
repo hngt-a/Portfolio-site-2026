@@ -4,6 +4,30 @@ import { NotionPage } from '@/components/NotionPage'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
+import type { Metadata } from 'next'
+import { DESCRIPTION, alternates, safeLang as toLang } from '@/lib/seo'
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ lang: string, slug: string }>
+}): Promise<Metadata> {
+    const { lang: l, slug } = await params
+    const lang = toLang(l)
+    const work = await getWorkBySlug(slug, lang)
+    if (!work) return {}
+    const description = work.meta?.Description || DESCRIPTION[lang]
+    return {
+        title: work.title,
+        description,
+        alternates: alternates(lang, `/works/${slug}`),
+        openGraph: {
+            title: work.title,
+            description,
+            ...(work.coverImage ? { images: [work.coverImage] } : {}),
+        },
+    }
+}
 
 export const revalidate = 60
 

@@ -34,7 +34,13 @@ export function proxy(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   )
 
-  if (pathnameHasLocale) return
+  if (pathnameHasLocale) {
+    // ルートレイアウトが <html lang> を決めるために、URL の言語をヘッダーで渡す
+    const lang = pathname.startsWith('/ja') ? 'ja' : 'en'
+    const requestHeaders = new Headers(request.headers)
+    requestHeaders.set('x-lang', lang)
+    return NextResponse.next({ request: { headers: requestHeaders } })
+  }
 
   // Redirect if there is no locale
   const locale = getLocale(request)

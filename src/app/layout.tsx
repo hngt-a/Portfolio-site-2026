@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
+import { SITE_URL, SITE_TITLE, DESCRIPTION, personJsonLd } from '@/lib/seo'
 import { Pinyon_Script, Noto_Sans_JP } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 // Import react-notion-x styles
@@ -19,13 +21,17 @@ const notoSans = Noto_Sans_JP({
 })
 
 export const metadata: Metadata = {
-  title: 'Shin Hanagata',
-  description: 'Dear All Techno-Plastic Fleshes.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s｜${SITE_TITLE}`,
+  },
+  description: DESCRIPTION.ja,
   openGraph: {
-    title: 'Shin Hanagata',
-    description: 'Dear All Techno-Plastic Fleshes.',
-    url: 'https://shinhanagata.com', // Placeholder, user can update
-    siteName: 'Shin Hanagata Portfolio',
+    title: SITE_TITLE,
+    description: DESCRIPTION.ja,
+    url: SITE_URL,
+    siteName: SITE_TITLE,
     images: [
       {
         url: '/og-image.jpg',
@@ -38,20 +44,26 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shin Hanagata',
-    description: 'Dear All Techno-Plastic Fleshes.',
+    title: SITE_TITLE,
+    description: DESCRIPTION.ja,
     images: ['/og-image.jpg'],
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  // proxy.ts が URL の言語を x-lang に入れる（/ja → ja）
+  const lang = (await headers()).get('x-lang') === 'ja' ? 'ja' : 'en'
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body className={`${notoSans.variable} ${pinyon.variable} font-sans`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
         <Analytics />
       </body>
