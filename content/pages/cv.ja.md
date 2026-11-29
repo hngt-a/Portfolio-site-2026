@@ -65,8 +65,9 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### 個展・パフォーマンス
 
-| 2026 | [個展「未体——遡行メディア論：人間の捻転」｜TAV GALLERY（東京）](https://tavgallery.com/hanagatashin/) |
+| 2026 | [舞台芸術祭「秋の隕石2026東京」《エルゴノミクス胚》｜東京芸術劇場シアターイースト（東京）](https://autumnmeteorite.jp/ja/2026/program/ergonomic_embryo) |
 | --- | --- |
+| 2026 | [個展「未体——遡行メディア論：人間の捻転」｜TAV GALLERY（東京）](https://tavgallery.com/hanagatashin/) |
 | 2025 | [舞台芸術祭「秋の隕石2025東京」《エルゴノミクス胚・プロトセル》｜東京芸術劇場アトリエウエスト（東京）](https://autumnmeteorite.jp/ja/2025/program/ergonomicembryo) |
 | 2025 | [個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京）](https://bijutsutecho.com/exhibitions/15409) |
 | 2024 | [TOKAS OPENSITE 8《A Garden of Prosthesis》｜トーキョーアーツアンドスペース本郷（東京）](https://www.tokyoartsandspace.jp/archive/exhibition/2024/20240202-7258.html) |
@@ -76,8 +77,9 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### グループ展・パフォーマンス
 
-| 2026 | [《余剰肢回路／Extra Limb Circuit, Lap.1》グループ展「飛光、飛光」内｜京都芸術センター（京都）](https://www.kac.or.jp/events/260625/) |
+| 2026 | [Ars Electronica 2026「Negotiating Humanity」Prize Winners Exhibition《CHIMERIA》｜LENTOS Kunstmuseum Linz（リンツ, オーストリア）](https://ars.electronica.art/negotiatinghumanity/en/view/chimeria-39438ddb450c81c08484f792653c9a49/) |
 | --- | --- |
+| 2026 | [《余剰肢回路／Extra Limb Circuit, Lap.1》グループ展「飛光、飛光」内｜京都芸術センター（京都）](https://www.kac.or.jp/events/260625/) |
 | 2026 | [“Ergonomic Embryo”—NYC short version｜CultureHub（New York, US）](https://www.eventbrite.com/e/ergonomic-embryo-by-shin-hanagata-tickets-1990188035990) |
 | 2026 | [DEMO FESTIVAL｜NEW INC（New York, US）](https://www.demofestival.org/presenters/shin-hanagata) |
 | 2026 | [やまなしメディア芸術アワード 2026｜GASBON METABOLISM（山梨）](https://y-artaward.jp/2025/) |
