@@ -1,0 +1,53 @@
+---
+title: "cv"
+slug: "cv"
+lang: "en"
+notion_id: "2e9832b7721380e59901eef101c18656"
+---
+
+
+
+![Profile photo by Takuto Ohta](page-cv-en/01.jpg)
+
+## Shin Hanagata
+
+Born in Tokyo in 1995. Shin Hanagata actively rebels against the standardized concept of the "human," which has been ruthlessly optimized by technology and capitalism. He practices "Twisting"—a physical rewiring of his own anatomical structure and sensorium to trigger existential mutation.
+
+The core of his practice lies in the process of bodily mutation, starting with his own flesh as Patient Zero, and the subsequent construction of new "habitats." His trajectory began with Uber Existence, living as a tele-operated surrogate avatar, and still human, which displaced his vision by grafting cameras onto his body to relativize corporeal normativity. Recently, this has expanded into CHIMERIA, an autonomous zone and infrastructural habitat constructed specifically for such mutated bodies, and Ergonomic Embryo, which dismantles the human-machine binary not by using tools, but by "becoming technology" itself. Hanagata does not merely propose concepts; he propagates new bodily realities like a contagion, relativizes existing social norms, and physically executes the reconstruction of a mutated world within spatial reality.
+
+Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PRIX ARS ELECTRONICA 2026 (2026), appointed as a Saison Fellow I (2026-2027), selected for Forbes 30 Under 30 Japan (2023) and the New Face Award of Art Division at the 25th Japan Media Arts Festival (2022). Major presentations include the solo exhibition CHIMERIA I (WHITEHOUSE Shinjuku), the performing arts festival Autumn Meteor 2025 Tokyo (Tokyo Metropolitan Theatre), MOT Annual (Museum of Contemporary Art Tokyo), and Taipei Arts Festival(Taipei Performing Arts Center). His practice relentlessly transgresses the borders of contemporary art, media art, and performing arts.
+
+#### Education
+
+| 2022 | MFA in Information Design, Tama Art University Graduate School |
+| --- | --- |
+| 2020 | BA in Environment and Information Studies, Keio University |
+
+#### Grants & Awards
+
+| 2026 | PRIX ARS ELECTRONICA 2026, Interactive Art+ Category, Award of Distinction |
+| --- | --- |
+| 2026 | Saison Fellow I |
+| 2025 | WAN: Art & Tech Creators Global Network, Agency for Cultural Affairs |
+| 2024 | Project to Support the Nurturing of Media Arts Creators (Exhibition Support), Agency for Cultural Affairs |
+| 2023 | Project to Support the Nurturing of Media Arts Creators (Production Support), Agency for Cultural Affairs |
+| 2023 | Forbes 30 Under 30 Japan |
+| 2022 | 25th Japan Media Arts Festival, Art Division, New Face Award |
+| 2022 | ADAM Residency Program (Taipei Performing Arts Center + Kyoto Art Center) |
+
+#### Selected Exhibitions & Performances
+
+| 2025 | Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre) |
+| --- | --- |
+| 2025 | Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE) |
+| 2024 | "TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo) |
+| 2023 | "MOT Annual 2023" (Museum of Contemporary Art Tokyo) |
+| 2023 | "Taipei Arts Festival 2023" (Taipei Performing Arts Center) |
+
+#### Critique in English
+
+| 2026 | **Keisuke Oki: [Instructions for Metamorphosis: How Does a Chair Exist? — Shin Hanagata, Ergonomics Embryo · Protocell, Picasso, Kosuth](https://critique.aicajapan.com/17372)** |
+| --- | --- |
+
+Japanese Critiques [here](https://www.shinhanagata.com/ja/cv)
+

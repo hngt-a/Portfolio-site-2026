@@ -1,5 +1,5 @@
 
-import { getWorkItems } from '@/lib/notion'
+import { getWorkItems } from '@/lib/content'
 import { WorksGrid } from '@/components/WorksGrid'
 import type { Metadata } from 'next'
 import { DESCRIPTION, SITE_TITLE, alternates, safeLang as toLang } from '@/lib/seo'
@@ -18,7 +18,7 @@ export async function generateMetadata({
     }
 }
 
-export const revalidate = 0 // Always fetch fresh so Notion edits (e.g. Show toggle) reflect on reload
+
 
 export default async function TopPage({
     params,
@@ -26,15 +26,10 @@ export default async function TopPage({
     params: Promise<{ lang: string }>
 }) {
     const { lang } = await params
-    const worksDbId = process.env.NOTION_WORKS_DB_ID
-    if (!worksDbId) {
-        return <div>Database ID not configured</div>
-    }
-
     // Validate Lang
     const safeLang = (lang === 'en' || lang === 'ja') ? lang : 'ja'
 
-    const works = await getWorkItems(safeLang)
+    const works = getWorkItems(safeLang)
 
     return (
         <div className="space-y-8">

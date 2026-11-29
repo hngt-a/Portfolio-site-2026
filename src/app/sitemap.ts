@@ -1,20 +1,13 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL, STATIC_PAGE_TITLES } from '@/lib/seo'
-import { getWorkItems } from '@/lib/notion'
+import { getWorkItems } from '@/lib/content'
 
-export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const langs = ['ja', 'en'] as const
     const paths = ['', ...Object.keys(STATIC_PAGE_TITLES).map((s) => `/${s}`)]
 
-    // 作品ページは作品一覧から（取れなければ固定ページだけ出す）
-    try {
-        const works = await getWorkItems('ja')
-        for (const w of works) if (w.slug) paths.push(`/works/${w.slug}`)
-    } catch (e) {
-        console.error('sitemap: works fetch failed', e)
-    }
+    for (const w of getWorkItems('ja')) paths.push(`/works/${w.slug}`)
 
     return paths.flatMap((p) =>
         langs.map((lang) => ({

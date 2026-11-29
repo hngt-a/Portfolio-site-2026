@@ -1,6 +1,6 @@
 
-import { getWorkBySlug, getPageContent } from '@/lib/notion'
-import { NotionPage } from '@/components/NotionPage'
+import { getWork } from '@/lib/content'
+import { MarkdownBody } from '@/components/MarkdownBody'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
@@ -14,8 +14,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { lang: l, slug } = await params
     const lang = toLang(l)
-    const work = await getWorkBySlug(slug, lang)
-    if (!work) return {}
+    const found = getWork(slug, lang)
+    if (!found) return {}
+    const work = found.work
     const description = work.meta?.Description || DESCRIPTION[lang]
     return {
         title: work.title,
@@ -29,7 +30,6 @@ export async function generateMetadata({
     }
 }
 
-export const revalidate = 60
 
 export default async function WorkPage({
     params,
@@ -40,14 +40,11 @@ export default async function WorkPage({
 
     const safeLang = (lang === 'en' || lang === 'ja') ? lang : 'ja'
 
-    // 1. Find the page ID via slug
-    const work = await getWorkBySlug(slug, safeLang)
-    if (!work) {
+    const found = getWork(slug, safeLang)
+    if (!found) {
         notFound()
     }
-
-    // 2. Fetch the page content
-    const recordMap = await getPageContent(work.id)
+    const { work, html } = found
 
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 not-italic">
@@ -83,7 +80,7 @@ export default async function WorkPage({
                 </div>
             </header>
 
-            <NotionPage recordMap={recordMap} rootPageId={work.id} />
+            <MarkdownBody html={html} />
         </div>
     )
 }

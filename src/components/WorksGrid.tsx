@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import type { WorkItem } from '@/lib/notion'
+import type { WorkItem } from '@/lib/content'
 
 interface WorksGridProps {
     works: WorkItem[]
