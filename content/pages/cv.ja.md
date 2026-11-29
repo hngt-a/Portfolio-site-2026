@@ -68,7 +68,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2026 | [個展「未体——遡行メディア論：人間の捻転」｜TAV GALLERY（東京）](https://tavgallery.com/hanagatashin/) |
 | --- | --- |
 | 2025 | [舞台芸術祭「秋の隕石2025東京」《エルゴノミクス胚・プロトセル》｜東京芸術劇場アトリエウエスト（東京）](https://autumnmeteorite.jp/ja/2025/program/ergonomicembryo) |
-| 2025 | [個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京）](https://7768697465686f757365.com/) |
+| 2025 | [個展「技術的嵌合地帯—CHIMERIA」｜新宿WHITEHOUSE（東京）](https://bijutsutecho.com/exhibitions/15409) |
 | 2024 | [TOKAS OPENSITE 8《A Garden of Prosthesis》｜トーキョーアーツアンドスペース本郷（東京）](https://www.tokyoartsandspace.jp/archive/exhibition/2024/20240202-7258.html) |
 | 2024 | [個展「A Garden of Prosthesis/Thanatosis」｜Token Art Center（東京）](https://token-artcenter.com/archive/27_hanagata) |
 

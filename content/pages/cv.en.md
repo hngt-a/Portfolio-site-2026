@@ -47,7 +47,7 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 | 2025 | [Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2025/program/ergonomicembryo) |
 | --- | --- |
-| 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://7768697465686f757365.com/) |
+| 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://bijutsutecho.com/exhibitions/15409) |
 | 2024 | ["TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo)](https://www.tokyoartsandspace.jp/en/archive/exhibition/2024/20240202-7258.html) |
 | 2023 | ["MOT Annual 2023" (Museum of Contemporary Art Tokyo)](https://www.mot-art-museum.jp/en/exhibitions/mot-annual-2023/) |
 | 2023 | ["Taipei Arts Festival 2023" (Taipei Performing Arts Center)](https://tpac.org.taipei/en/festival-taipei/2023/program/410) |
