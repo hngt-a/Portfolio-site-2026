@@ -6,7 +6,7 @@ notion_id: "2e8832b772138063a558fd7df03a26a0"
 ---
 
 ## Special Exhibition “Who Decides What This Body Is?”
-“Ergonomic Embryo - Holotype”
+“Ergonomic Embryo”
 NTT InterCommunication Center [ICC]
 
 ![|520](upcoming/icc-2026-a4.jpg)
