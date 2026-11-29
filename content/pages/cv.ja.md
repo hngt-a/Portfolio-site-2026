@@ -31,7 +31,7 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### 受賞
 
-| 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ 部門, Award of Distinction](https://calls.ars.electronica.art/2026/prix/winners/24833/) |
+| 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ 部門, Award of Distinction](https://archive.aec.at/prix/319687/) |
 | --- | --- |
 | 2023 | [Forbes 30 Under 30 Japan](https://forbesjapan.com/feat/30under30/2023/honorees/?cat=ass) |
 | 2022 | [第25回 文化庁メディア芸術祭 アート部門 新人賞](https://www.bunka.go.jp/j-mediaarts-festival/award/single/uber-existence/index.html) |

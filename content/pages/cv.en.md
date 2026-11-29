@@ -31,7 +31,7 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 #### Grants & Awards
 
-| 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ Category, Award of Distinction](https://calls.ars.electronica.art/2026/prix/winners/24833/) |
+| 2026 | [PRIX ARS ELECTRONICA 2026, Interactive Art+ Category, Award of Distinction](https://archive.aec.at/prix/319687/) |
 | --- | --- |
 | 2026 | [Saison Fellow I](https://www.saison.or.jp/wordpress/wp-content/uploads/2026/04/26_programs.pdf) |
 | 2025 | [WAN: Art & Tech Creators Global Network, Agency for Cultural Affairs](https://www.w-a-n-art.net/en/member/hanagata-shin/) |
