@@ -116,11 +116,6 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 | 2026 | [岡田利規×花形槙『エルゴノミクス胚』放談PODCAST｜舞台芸術祭「秋の隕石2026東京」](https://soundcloud.com/ergonomic-embryo-26/x-podcast/s-KiSETQEdyrQ) |
 | --- | --- |
-| 2026 | [Prix Ars Electronica「Negotiating Humanity」Artist Walk Tour Emiko Ogawa + SummitShare + Agnes Meyer-Brandis + 花形槙｜LENTOS Kunstmuseum Linz（リンツ, オーストリア）](https://www.linz.at/medienservice/2026/files/Winners_Lentos.pdf) |
-| 2026 | [グループ展「飛光、飛光」アーティストトーク 今宿未悠 + 中澤ふくみ + 安田伸裕 + 藤田一樹 + 花形槙｜京都芸術センター](https://www.kac.or.jp/events/260625/) |
-| 2026 | [前谷開「家族写真」トークイベント 花形槙｜水性 suisei（中野）](https://suisei-nakano.com/event/2607maetani/) |
-| 2026 | [“Ergonomic Embryo” ポスト・パフォーマンス・トーク Yeseul Song + 花形槙｜CultureHub（New York, US）](https://expressiveai.net/becoming-chair-shin-hanagatas-ergonomic-embryo-at-culturehub/) |
-| 2025 | [SCOOLエクスペリメンタル・ラボ #1 ポスト・トーク「《ハイパー・テクスチャ・リンク》とは何か？」吉田萌 + 花形槙（聞き手：桜井圭介）｜三鷹SCOOL](https://scool.jp/event/20250907/) |
 | 2024 | 講座「死なずに死んでみる」—生き延びるためのパフォーマンスの立ち上げ方（全7回）｜神保町PARA |
 | 2024 | 東京藝術大学 先端芸術表現科 修士授業「VISITING PROFESSIONALS」ゲストレクチャー |
 | 2023 | 東京大学工学部 機械情報工学科 授業「技術とコンテンツ」(鳴海拓志) ゲストレクチャー |
@@ -128,7 +123,6 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 | 2023 | 「GEMINI LABORATORY Meetup vol.2」トークセッション 鳴海拓志 + 花形槙｜FabCafe Tokyo |
 | 2023 | 「78th metaPhorestセミナー」ゲストレクチャー |
 | 2022 | [東京藝術大学AMC開設授業「メディア特論-04」トークセッション 大日方伸 + 中山晃子 + 花形 槙｜東京藝術大学陳列館](https://kuma-foundation.org/news/5877/) |
-| 2021 | [オンライントークセッション《「人間」のやめ方》｜ダンス井戸端会議](https://idobata.space/article/600/) |
 
 &nbsp;
 

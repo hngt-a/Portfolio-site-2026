@@ -45,12 +45,22 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 #### Selected Exhibitions & Performances
 
-| 2025 | [Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2025/program/ergonomicembryo) |
+| 2026 | [Performing Arts Festival "Autumn Meteorite 2026 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2026/program/ergonomic_embryo) |
 | --- | --- |
+| 2026 | ["Ars Electronica 2026: Negotiating Humanity" Prize Winners Exhibition (LENTOS Kunstmuseum Linz)](https://ars.electronica.art/negotiatinghumanity/en/view/chimeria-39438ddb450c81c08484f792653c9a49/) |
+| 2025 | [Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2025/program/ergonomicembryo) |
 | 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://bijutsutecho.com/exhibitions/15409) |
 | 2024 | ["TOKAS OPEN SITE 8" (Tokyo Arts and Space Hongo)](https://www.tokyoartsandspace.jp/en/archive/exhibition/2024/20240202-7258.html) |
 | 2023 | ["MOT Annual 2023" (Museum of Contemporary Art Tokyo)](https://www.mot-art-museum.jp/en/exhibitions/mot-annual-2023/) |
 | 2023 | ["Taipei Arts Festival 2023" (Taipei Performing Arts Center)](https://tpac.org.taipei/en/festival-taipei/2023/program/410) |
+
+&nbsp;
+
+#### Interviews
+
+| 2026 | [umu Tokyo: Shin Hanagata on Becoming a Chair: Ergonomic Embryo](https://umutokyo.com/en/bts-series/shin-hanagata-ergonomic-embryo) |
+| --- | --- |
+| 2026 | [Spike Art Magazine: Interview: Camera-Kissing and Knee-Peeing with Shin Hanagata, by Kieran Press-Reynolds](https://spikeartmagazine.com/articles/interview-shin-hanagata-chimeria) |
 
 &nbsp;
 
