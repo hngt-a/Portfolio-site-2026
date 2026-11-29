@@ -1,4 +1,5 @@
 // 今の Notion の中身を Markdown に書き出す（サイトを Obsidian 正本に移すための1回きりの移行用）
+// ※ 2026-11-29 の移行で使った記録。notion-client はもう入れていないので、このままでは動かない
 // 出力: OUT/works/<slug>.<lang>.md, OUT/pages/<slug>.<lang>.md, 画像は IMG/<slug>/
 import { NotionAPI } from 'notion-client'
 import fs from 'fs'

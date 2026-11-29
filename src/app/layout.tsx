@@ -3,11 +3,7 @@ import { headers } from 'next/headers'
 import { SITE_URL, SITE_TITLE, DESCRIPTION, personJsonLd } from '@/lib/seo'
 import { Pinyon_Script, Noto_Sans_JP } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-// Import react-notion-x styles
-import 'react-notion-x/src/styles.css'
 import './globals.css'
-import 'prismjs/themes/prism-tomorrow.css' // Optional for code blocks
-import 'katex/dist/katex.min.css' // Optional for math
 
 const pinyon = Pinyon_Script({
   weight: '400',
