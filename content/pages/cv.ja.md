@@ -77,8 +77,9 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### グループ展・パフォーマンス
 
-| 2026 | [Ars Electronica 2026「Negotiating Humanity」Prize Winners Exhibition《CHIMERIA》｜LENTOS Kunstmuseum Linz（リンツ, オーストリア）](https://ars.electronica.art/negotiatinghumanity/en/view/chimeria-39438ddb450c81c08484f792653c9a49/) |
+| 2026 | [企画展「わたしの身体はだれのもの？」《エルゴノミクス胚》｜NTTインターコミュニケーション・センター \[ICC\]（東京）](https://www.ntticc.or.jp/ja/exhibitions/2026/who-decides-what-this-body-is/) |
 | --- | --- |
+| 2026 | [Ars Electronica 2026「Negotiating Humanity」Prize Winners Exhibition《CHIMERIA》｜LENTOS Kunstmuseum Linz（リンツ, オーストリア）](https://ars.electronica.art/negotiatinghumanity/en/view/chimeria-39438ddb450c81c08484f792653c9a49/) |
 | 2026 | [《余剰肢回路／Extra Limb Circuit, Lap.1》グループ展「飛光、飛光」内｜京都芸術センター（京都）](https://www.kac.or.jp/events/260625/) |
 | 2026 | [“Ergonomic Embryo”—NYC short version｜CultureHub（New York, US）](https://www.eventbrite.com/e/ergonomic-embryo-by-shin-hanagata-tickets-1990188035990) |
 | 2026 | [DEMO FESTIVAL｜NEW INC（New York, US）](https://www.demofestival.org/presenters/shin-hanagata) |

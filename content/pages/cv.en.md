@@ -45,8 +45,9 @@ Hanagata was awarded the Award of Distinction of Interactive Art+ Category at PR
 
 #### Selected Exhibitions & Performances
 
-| 2026 | [Performing Arts Festival "Autumn Meteorite 2026 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2026/program/ergonomic_embryo) |
+| 2026 | [Special Exhibition "Who Decides What This Body Is?" (NTT InterCommunication Center \[ICC\])](https://www.ntticc.or.jp/en/exhibitions/2026/who-decides-what-this-body-is/) |
 | --- | --- |
+| 2026 | [Performing Arts Festival "Autumn Meteorite 2026 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2026/program/ergonomic_embryo) |
 | 2026 | ["Ars Electronica 2026: Negotiating Humanity" Prize Winners Exhibition (LENTOS Kunstmuseum Linz)](https://ars.electronica.art/negotiatinghumanity/en/view/chimeria-39438ddb450c81c08484f792653c9a49/) |
 | 2025 | [Performing Arts Festival "Autumn Meteorite 2025 Tokyo" (Tokyo Metropolitan Theatre)](https://autumnmeteorite.jp/en/2025/program/ergonomicembryo) |
 | 2025 | [Solo Exhibition: "Technological Fitting Zone – CHIMERIA" (Shinjuku WHITEHOUSE)](https://bijutsutecho.com/exhibitions/15409) |
