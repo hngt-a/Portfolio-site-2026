@@ -140,8 +140,9 @@ notion_id: "2e8832b7721380779e3ec3a70b1ca35a"
 
 #### 批評・掲載記事
 
-| 2026 | [花形 槙「エルゴノミクス胚」人間が椅子になるパフォーマンス｜umu Tokyo](https://umutokyo.com/ja/bts-series/shin-hanagata-ergonomic-embryo) |
+| 2026 | [太田充胤｜椅子を観る、秩序に座る──花形槙『エルゴノミクス胚』｜Tokyo Art Beat](https://www.tokyoartbeat.com/articles/-/ergonomic-embryo-review-202612) |
 | --- | --- |
+| 2026 | [花形 槙「エルゴノミクス胚」人間が椅子になるパフォーマンス｜umu Tokyo](https://umutokyo.com/ja/bts-series/shin-hanagata-ergonomic-embryo) |
 | 2026 | [Kieran Press-Reynolds｜Interview: Camera-Kissing and Knee-Peeing with Shin Hanagata｜Spike Art Magazine](https://spikeartmagazine.com/articles/interview-shin-hanagata-chimeria) |
 | 2026 | [沖啓介｜変貌のためのインストラクション： 椅子はどのように存在するのか——花形槙《エルゴノミクス胚・プロトセル》、ピカソ、コスス｜美術評論+](https://critique.aicajapan.com/17080) |
 | 2026 | [活動支援生インタビュー Vol.76 花形 槙 『自らを「規定する世界」につま先で立ち、もう片足で捻り転じて、正気を保つ』｜クマ財団](https://kuma-foundation.org/news/13784/) |
