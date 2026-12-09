@@ -37,9 +37,10 @@ type Motion = {
     skew: number // 文字の傾き（度）。12/9 本人「ありえないくらいイタリックにする」
     ji: number // 字形（12/9 本人）：0 通常（斜めにしない）／1 逆向きの斜体＋縦長／2 横長・一辺に一句
     tall: number // 縦長の倍率
+    wide: number // 横長の倍率（12/9 本人「横長スライダーもつけたい」）。横長・一辺一句は句が辺に収まるよう自動なので効かない
 }
 // 既定＝12/9 19:29 本人のパネルの値（ブラウン・14秒・ゆらぎ5・戻る力3・逆回転あり・点滅20回/秒・290ms・1文字）
-const MOTION0: Motion = { mode: 1, lap: 14, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 20, blen: 290, bn: 1, bon: 1, skew: 40, ji: 1, tall: 1.6 }
+const MOTION0: Motion = { mode: 1, lap: 14, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 20, blen: 290, bn: 1, bon: 1, skew: 40, ji: 1, tall: 1.6, wide: 1 }
 const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     // [キー, 名前, 最小, 最大, 刻み, どのモードで出すか]
     ['lap', '1周の秒数', 2, 300, 1, [0, 1, 2, 3]],
@@ -55,6 +56,7 @@ const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2, 3, 4]],
     ['skew', '傾き（度）', -75, 75, 1, [0, 1, 2, 3, 4]],
     ['tall', '縦長の倍率', 1, 3, 0.05, [0, 1, 2, 3, 4]],
+    ['wide', '横長の倍率', 1, 3, 0.05, [0, 1, 2, 3, 4]],
 ]
 
 export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
@@ -177,12 +179,13 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const place = (shown: number, m: Motion) => {
             const skew = m.ji === 0 ? 0 : m.ji === 1 ? -m.skew : m.skew // 通常＝斜めにしない（12/9 本人）
             const sy = m.ji === 1 ? m.tall : 1
+            const wx = m.ji === 2 ? 1 : m.wide || 1
             for (let k = 0; k < chars.length; k++) {
                 const c = Math.floor(k / n), i = k % n
                 const d = (((shown + shift + c * unit + ctr[i]) % len) + len) % len
                 const a = p.getPointAtLength(d), b = p.getPointAtLength((d + 0.5) % len)
                 const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
-                chars[k].setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang}) skewX(${-skew}) scale(${sx[i]} ${sy})`)
+                chars[k].setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang}) skewX(${-skew}) scale(${sx[i] * wx} ${sy})`)
             }
         }
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { place(0, moRef.current); return }
