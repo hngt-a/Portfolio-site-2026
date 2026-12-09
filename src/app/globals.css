@@ -252,3 +252,10 @@ a:hover {
 html[data-veil="4"][data-top="0"] main {
   background: rgba(0, 0, 0, .72);
 }
+
+/* 読みやすさ 9＝文字の下だけ、ぼかし＋黒（トップ以外） */
+html[data-veil="9"][data-top="0"] main {
+  background: rgba(0, 0, 0, .7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

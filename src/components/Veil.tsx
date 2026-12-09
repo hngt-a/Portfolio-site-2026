@@ -4,11 +4,11 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 // トップ以外のページで、背景の上に敷くもの（読みやすさ）。何パターンか比べるための仮の切り替え。
-// プレビュー（本番以外）だけ右下に切り替えボタンが出る。?veil=0〜7 でも選べる。選んだものはこの端末に覚える。
+// プレビュー（本番以外）だけ右下に切り替えボタンが出る。?veil=0〜9 でも選べる。選んだものはこの端末に覚える。
 // 5〜7 は上に敷かず、背景の配色そのものを変える（ReactionBackground が読む）
 // 模様の大きさ（画面の 1/n で計算）。12/9 本人「もっと模様拡大したい」
 const SCALES = [[6, '特大'], [9, '超特大'], [11, 'もっと'], [13, '最大']] as const // 18 だと計算の格子が小さすぎて模様が消えた
-const PATTERNS = ['なし', '薄い黒', '濃い黒', 'ぼかし', '文字の下だけ黒', '配色を暗く', '緑と灰を黒に', 'ライトグレーに'] as const
+const PATTERNS = ['なし', '薄い黒', '濃い黒', 'ぼかし', '文字の下だけ黒', '配色を暗く', '緑と灰を黒に', 'ライトグレーに', 'ぼかし＋濃い黒', '文字の下だけ ぼかし＋黒'] as const
 
 export function Veil() {
     const path = usePathname() || '/'
@@ -40,10 +40,11 @@ export function Veil() {
     }, [sc])
 
     const style: React.CSSProperties =
-        top || v === 0 || v >= 4 ? { display: 'none' }
+        top || v === 0 || (v >= 4 && v <= 7) || v === 9 ? { display: 'none' }
             : v === 1 ? { background: 'rgba(0,0,0,.4)' }
                 : v === 2 ? { background: 'rgba(0,0,0,.7)' }
-                    : { background: 'rgba(0,0,0,.35)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }
+                    : v === 8 ? { background: 'rgba(0,0,0,.65)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }
+                        : { background: 'rgba(0,0,0,.35)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }
 
     return (
         <>
