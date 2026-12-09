@@ -271,3 +271,21 @@ html[data-veil="9"][data-top="0"] main {
   font-weight: 700;
   letter-spacing: .12em;
 }
+
+/* 輪の日本語の書体の比較（12/9）。游明朝・Songti は端末に入っている時だけ効く */
+.ring-ja-mincho {
+  font-family: "YuMincho", "Yu Mincho", "游明朝体", "游明朝", "Hiragino Mincho ProN", serif;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.ring-ja-songti {
+  font-family: "Songti TC", "Songti SC", var(--font-serif-tc), "Noto Serif TC", "Hiragino Mincho ProN", serif;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+/* トップの真ん中のメニュー：上の「li, a は 11.5pt」の決まりを外して、ul の大きさに従わせる（12/9） */
+.top-menu li, .top-menu a {
+  font-size: inherit !important;
+  line-height: inherit;
+}

@@ -10,9 +10,9 @@ function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
 }
 
-// 日本語サイトはメニューも日本語（12/9 本人）。Upcoming の訳は未定なので英語のまま。連絡先は本人「連絡先？」＝仮
+// 日本語サイトはメニューも日本語（12/9 本人）。Upcoming＝告知（本人）。連絡先は本人「連絡先？」＝仮
 const navItems = [
-    { label: 'Upcoming', ja: 'Upcoming', path: 'upcoming' },
+    { label: 'Upcoming', ja: '告知', path: 'upcoming' },
     { label: 'Works', ja: '作品', path: 'works' },
     { label: 'CV', ja: 'CV', path: 'cv' },
     { label: 'Statement', ja: 'ステートメント', path: 'statement' },
@@ -55,9 +55,10 @@ export const Navigation = ({ lang }: { lang: string }) => {
     return (
         <>
             <nav className="w-full py-6 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0 mix-blend-difference text-white">
-                <div className="font-pinyon text-[2.475rem] relative group">
+                {/* 名前：日本語サイトは「花形槙」を Songti で（12/9 本人）。英語は今の筆記体 */}
+                <div className={cn("relative group", lang === 'ja' ? "font-chimeria not-italic text-[1.9rem] tracking-[0.15em]" : "font-pinyon text-[2.475rem]")}>
                     <Link href={`/${lang}`} className="hover:!text-white hover:!bg-transparent hover:opacity-100">
-                        Shin Hanagata
+                        {lang === 'ja' ? '花形槙' : 'Shin Hanagata'}
                     </Link>
                 </div>
 
@@ -175,7 +176,7 @@ export const Navigation = ({ lang }: { lang: string }) => {
 export const TopMenu = ({ lang }: { lang: string }) => {
     const rows = [navItems.slice(0, 3), navItems.slice(3)]
     return (
-        <nav aria-label="Main" className="mix-blend-difference text-white mt-2 mb-12">
+        <nav aria-label="Main" className="top-menu mix-blend-difference text-white -mt-2 mb-10">
             {rows.map((row, r) => (
                 <ul key={r} className="flex flex-wrap justify-center items-center gap-x-8 md:gap-x-12 gap-y-2 text-2xl md:text-4xl tracking-[0.08em] leading-[1.6]">
                     {row.map((item) => (
@@ -188,7 +189,7 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                     {r === 1 && (
                         <li>
                             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
-                                <InstagramIcon className="w-6 h-6 md:w-8 md:h-8" />
+                                <InstagramIcon className="w-7 h-7 md:w-10 md:h-10" />
                             </a>
                         </li>
                     )}

@@ -10,11 +10,13 @@ import { useEffect, useRef, useState } from 'react'
 
 const PHOTO = { src: '/top/chimeria-stage-square.jpg', w: 1600, h: 1600, alt: 'CHIMERIA' }
 const SHAPES = ['楕円', '四角'] as const // 番号は変えない（0=楕円 1=四角）
+// 日本語の輪の書体を比べる（12/9 本人「游明朝、Songtiと比較したい」）。プレビューだけ切り替え
+const JA_FONTS = [['ring-ja', '游ゴシック'], ['ring-ja-mincho', '游明朝'], ['ring-ja-songti', 'Songti']] as const
 const TEXT = {
     ja: '肉体を捻転せよ。現実を降格させよ。',
     en: 'TWIST THIS BODY ・ DEMOTE THIS REALITY ・ ',
 }
-const LAPS_TEXT = 2 // 一周に標語が何回入るか
+const LAPS_TEXT = 3 // 一周に標語が何回入るか（12/9 本人「もっと小さく、2/3位」＝2→3）
 const SECONDS_PER_LAP = 60
 
 export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
@@ -25,6 +27,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const unitRef = useRef<SVGTextElement>(null)
     const [shape, setShape] = useState(1) // 既定＝四角（12/9 本人「四角がどっちかというといい」）
     const [fs, setFs] = useState(28)
+    const [jf, setJf] = useState(0)
     const [geo, setGeo] = useState({ W: 0, H: 0, d: '' })
     const [len, setLen] = useState(0)
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
@@ -33,10 +36,13 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const s = Number(window.localStorage.getItem('topShape2') ?? 1)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (s === 0 || s === 1) setShape(s)
+        const f = Number(window.localStorage.getItem('ringFont') ?? 0)
+        if (f >= 0 && f < JA_FONTS.length) setJf(f)
     }, [])
     useEffect(() => {
         window.localStorage.setItem('topShape2', String(shape))
-    }, [shape])
+        window.localStorage.setItem('ringFont', String(jf))
+    }, [shape, jf])
 
     // 写真の大きさから輪の道を作る（写真は箱の真ん中）
     useEffect(() => {
@@ -76,7 +82,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const want = fs * (P / LAPS_TEXT) / U
         if (Math.abs(want - fs) / fs > 0.02) setFs(Math.max(12, Math.min(72, want)))
         else setLen(P)
-    }, [geo, fs, lang])
+    }, [geo, fs, lang, jf])
 
     // 右回り：道は時計回りに引いてあるので、startOffset を増やす
     useEffect(() => {
@@ -97,10 +103,10 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     }, [len])
 
     const text = TEXT[lang]
-    const fontClass = lang === 'ja' ? 'ring-ja' : 'ring-en'
+    const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
 
     return (
-        <div ref={box} className="relative w-full min-h-[calc(100svh-17rem)] flex items-center justify-center">
+        <div ref={box} className="relative w-full min-h-[calc(100svh-21rem)] flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 ref={img}
@@ -108,7 +114,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                 width={PHOTO.w}
                 height={PHOTO.h}
                 alt={PHOTO.alt}
-                className="block h-auto w-auto max-h-[48svh] max-w-[62vw] select-none"
+                className="block h-auto w-auto max-h-[44svh] max-w-[62vw] select-none"
                 draggable={false}
             />
             <svg
@@ -147,6 +153,15 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                             {s}
                         </button>
                     ))}
+                    {lang === 'ja' && (<>
+                        <span className="self-center opacity-70 ml-2 mr-1">書体</span>
+                        {JA_FONTS.map(([, n], i) => (
+                            <button key={n} onClick={() => setJf(i)}
+                                className={`px-2 py-1 rounded-full border border-white/60 ${i === jf ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>
+                                {n}
+                            </button>
+                        ))}
+                    </>)}
                 </div>
             )}
         </div>
