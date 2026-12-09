@@ -1,5 +1,6 @@
 import { Navigation } from '@/components/Navigation'
-import { WarpBackground } from '@/components/WarpBackground'
+import { ReactionBackground } from '@/components/ReactionBackground'
+import { Veil } from '@/components/Veil'
 
 export default async function LangLayout({
     children,
@@ -11,10 +12,11 @@ export default async function LangLayout({
     const { lang } = await params
     return (
         <div className="min-h-screen text-white selection:bg-[#39ff14] selection:text-black font-sans">
-            {/* Fixed Background Layer（グラデーションを WebGL でうねらせる） */}
-            <WarpBackground />
+            {/* Fixed Background Layer（反応拡散・試作B3） */}
+            <ReactionBackground />
 
-            <div className="fixed inset-0 z-[-1] bg-black/20" />
+            {/* 読みやすさの層（トップ以外）。パターンは比較中 */}
+            <Veil />
 
             {/* Content Layer */}
             <div className="relative flex flex-col min-h-screen">

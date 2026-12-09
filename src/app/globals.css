@@ -247,3 +247,8 @@ a:hover {
 .font-chimeria, .font-chimeria * {
   font-family: "Songti TC", "Songti SC", var(--font-serif-tc), "Noto Serif TC", PMingLiU, MingLiU, SimSun, "Hiragino Mincho ProN", serif !important;
 }
+
+/* 読みやすさ 4＝文字の下だけ黒（トップ以外） */
+html[data-veil="4"][data-top="0"] main {
+  background: rgba(0, 0, 0, .72);
+}
