@@ -58,12 +58,15 @@ void main(){
 
 const DRAW = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D S, S0; uniform vec2 sres; uniform float lv, fr;
+uniform sampler2D S, S0; uniform vec2 sres; uniform float lv, fr; uniform int tone;
 float V(vec2 q){ return mix(texture(S0, q).g, texture(S, q).g, fr); }
 // サイトのグラデーション画像の色を、左から右の順に（黒→暗い赤→赤→茶→緑→くすんだ緑→灰）
 vec3 site(float x){
   vec3 P[7] = vec3[7](vec3(0.), vec3(.263,0.,.027), vec3(.529,0.,.059), vec3(.329,.29,.161),
                       vec3(.039,.706,.31), vec3(.216,.341,.271), vec3(.259));
+  // 読みやすさ 6：緑と灰を黒に寄せた配色
+  if (tone == 2) P = vec3[7](vec3(0.), vec3(.15,0.,.015), vec3(.3,0.,.035), vec3(.16,.14,.08),
+                             vec3(.02,.33,.15), vec3(.08,.13,.1), vec3(.1));
   float s = clamp(x,0.,.9999)*6.; int i = int(floor(s)); return mix(P[i], P[min(i+1,6)], fract(s)); }
 float bayer(vec2 p){ ivec2 i = ivec2(mod(p,4.)); int k = i.x + i.y*4;
   int b[16] = int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(b[k])+.5)/16. - .5; }
@@ -72,6 +75,9 @@ void main(){
   float v = V(uv);
   float vb = (V(uv+3.*px) + V(uv-3.*px) + V(uv+vec2(3.,-3.)*px) + V(uv+vec2(-3.,3.)*px))*.25;
   vec3 c = site(clamp(mix(v, vb, .5)*2.6, 0., 1.));
+  // 読みやすさ 5：コントラストと鮮やかさを下げて暗く／7：ライトグレーに寄せる
+  if (tone == 1) { float l = dot(c, vec3(.3,.59,.11)); c = mix(vec3(l), c, .6) * .45; }
+  if (tone == 3) c = mix(c, vec3(.78), .65);
   vec2 sc = uv - .5; c *= mix(.6, 1., smoothstep(0.,.5, 1.-length(sc*vec2(1.,.9))*1.2));
   float L = lv - 1.;
   c = floor(c*L + .5 + bayer(gl_FragCoord.xy)) / L;
@@ -188,6 +194,10 @@ export function ReactionBackground({ src = '/bg-gradient.jpg' }: { src?: string 
             gl.uniform1f(P_DRAW.u('fr'), acc)
             gl.uniform2f(P_DRAW.u('sres'), SW, SH)
             gl.uniform1f(P_DRAW.u('lv'), LEVELS)
+            // 読みやすさの切り替え（Veil.tsx が html に書く）。5〜7 は配色そのものを変える。トップは変えない
+            const ds = document.documentElement.dataset
+            const vv = Number(ds.veil || 0)
+            gl.uniform1i(P_DRAW.u('tone'), ds.top !== '1' && vv >= 5 ? vv - 4 : 0)
             gl.drawArrays(gl.TRIANGLES, 0, 3)
         }
 
@@ -236,6 +246,9 @@ export function ReactionBackground({ src = '/bg-gradient.jpg' }: { src?: string 
             if (!document.hidden && !stopped) { last = performance.now(); raf = requestAnimationFrame(frame) }
         }
         document.addEventListener('visibilitychange', vis)
+        // 読みやすさを切り替えた時、止まっていても描き直す
+        const mo = new MutationObserver(() => draw())
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-veil', 'data-top'] })
 
         return () => {
             alive = false
@@ -243,6 +256,7 @@ export function ReactionBackground({ src = '/bg-gradient.jpg' }: { src?: string 
             clearTimeout(rt)
             window.removeEventListener('resize', onResize)
             document.removeEventListener('visibilitychange', vis)
+            mo.disconnect()
         }
     }, [])
 

@@ -4,8 +4,9 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 // トップ以外のページで、背景の上に敷くもの（読みやすさ）。何パターンか比べるための仮の切り替え。
-// プレビュー（本番以外）だけ右下に切り替えボタンが出る。?veil=0〜4 でも選べる。選んだものはこの端末に覚える。
-const PATTERNS = ['なし', '薄い黒', '濃い黒', 'ぼかし', '文字の下だけ黒'] as const
+// プレビュー（本番以外）だけ右下に切り替えボタンが出る。?veil=0〜7 でも選べる。選んだものはこの端末に覚える。
+// 5〜7 は上に敷かず、背景の配色そのものを変える（ReactionBackground が読む）
+const PATTERNS = ['なし', '薄い黒', '濃い黒', 'ぼかし', '文字の下だけ黒', '配色を暗く', '緑と灰を黒に', 'ライトグレーに'] as const
 
 export function Veil() {
     const path = usePathname() || '/'
@@ -29,7 +30,7 @@ export function Veil() {
     }, [v, top])
 
     const style: React.CSSProperties =
-        top || v === 0 || v === 4 ? { display: 'none' }
+        top || v === 0 || v >= 4 ? { display: 'none' }
             : v === 1 ? { background: 'rgba(0,0,0,.4)' }
                 : v === 2 ? { background: 'rgba(0,0,0,.7)' }
                     : { background: 'rgba(0,0,0,.35)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }
