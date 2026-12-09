@@ -91,11 +91,21 @@ export const Navigation = ({ lang }: { lang: string }) => {
         <>
             <nav className="w-full py-6 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0 mix-blend-difference text-white">
                 {/* 名前：日本語サイトは「花形槙」を Songti で（12/9 本人）。英語は今の筆記体 */}
+                {toggleMode ? (
+                    // 「▶だけ」：名前の代わりに左上に ▶。押すと ▼ に回ってメニューが開く（12/9 本人「名前消して、トグルメニューを左上に」「もっと鋭角の正三角形」）
+                    <button onClick={() => setOpenT(!openT)} aria-expanded={openT} aria-label={lang === 'ja' ? 'メニュー' : 'Menu'}
+                        className="w-8 h-8 -ml-1 flex items-center justify-center hover:opacity-60">
+                        <svg viewBox="0 0 20 20" className={cn("w-[14px] h-[14px] transition-transform duration-200", openT && "rotate-90")} aria-hidden="true">
+                            <polygon points="3.5,1.5 3.5,18.5 18.2,10" fill="currentColor" />
+                        </svg>
+                    </button>
+                ) : (
                 <div className={cn("relative group", hideName && "invisible", lang === 'ja' ? "font-chimeria italic text-[1.9rem] tracking-[0.15em]" : "font-pinyon text-[2.475rem]")}>
                     <Link href={`/${lang}`} className="hover:!text-white hover:!bg-transparent hover:opacity-100">
                         {lang === 'ja' ? '花形槙' : 'Shin Hanagata'}
                     </Link>
                 </div>
+                )}
 
                 {/* DESKTOP MENU (> 700px) */}
                 <ul className={cn("hidden gap-4 text-sm items-center", isTop ? "flex" : "min-[740px]:flex")}>
@@ -129,15 +139,6 @@ export const Navigation = ({ lang }: { lang: string }) => {
                             <InstagramIcon className="w-5 h-5" />
                         </a>
                     </li>
-                    {/* ▶ を押すと ▼ になってメニューが開く（トップで「▶だけ」を選んだ時） */}
-                    {toggleMode && (
-                        <li>
-                            <button onClick={() => setOpenT(!openT)} aria-expanded={openT} aria-label={lang === 'ja' ? 'メニュー' : 'Menu'}
-                                className="w-8 h-8 flex items-center justify-center text-[15px] leading-none hover:opacity-60" style={{ fontVariantEmoji: 'text' } as React.CSSProperties}>
-                                {openT ? '\u25BC\uFE0E' : '\u25B6\uFE0E'}
-                            </button>
-                        </li>
-                    )}
                     {/* Language Switcher */}
                     <li>
                         <Link
@@ -164,7 +165,7 @@ export const Navigation = ({ lang }: { lang: string }) => {
             </nav>
             {/* ▶ で開くメニュー。写真や輪に重なっても読めるよう黒地にする */}
             {toggleMode && openT && (
-                <ul className="top-menu menu-gothic fixed right-4 md:right-8 top-[5.5rem] z-50 bg-black/90 text-white px-4 py-3 flex flex-col items-end gap-1 tracking-[0.08em] leading-[1.5]" style={{ fontSize: '20px' }}>
+                <ul className="top-menu menu-gothic fixed left-3 md:left-7 top-[4.5rem] z-50 bg-black/90 text-white px-4 py-3 flex flex-col items-start gap-0.5 tracking-[0.08em] leading-[1.6]" style={{ fontSize: '14px' }}>
                     {[...navItems.filter((i) => i.path === 'works' || i.path === 'cv'), ...navItems.filter((i) => i.path !== 'works' && i.path !== 'cv')].map((item) => (
                         <li key={item.path}>
                             <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
@@ -172,9 +173,9 @@ export const Navigation = ({ lang }: { lang: string }) => {
                             </Link>
                         </li>
                     ))}
-                    <li className="flex gap-4 pt-1">
-                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60"><InstagramIcon className="w-5 h-5" /></a>
-                        <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60"><XIcon className="w-[18px] h-[18px]" /></a>
+                    <li className="flex gap-3 pt-1.5">
+                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60"><InstagramIcon className="w-4 h-4" /></a>
+                        <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60"><XIcon className="w-[14px] h-[14px]" /></a>
                     </li>
                 </ul>
             )}

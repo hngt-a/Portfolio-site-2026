@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useTopLayout } from './Navigation'
 
 // トップ：写真のまわりを標語が右回り（時計回り）に回る（2026-12-09 本人指示）。
 // 写真＝白い体（CHIMERIA・志村さん撮影）を正方形に切ったもの。撮影者表記は入れない（本人）。
@@ -71,6 +72,23 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const moRef = useRef<Motion>(MOTION0)
     const [panel, setPanel] = useState(false)
     const textRef = useRef<SVGGElement>(null)
+    // 写真の下にメニューが無い時（右上・無し・▶だけ）は、写真と輪を画面のまん中に置く（transform だとプレビューの固定ボタンまで動くので top でずらす）（12/9 本人「中心に置く（今は下よりになってる」）
+    const [tl] = useTopLayout()
+    const centerIt = tl.menu === 1 || tl.menu === 3 || tl.menu === 4
+    const [dy, setDy] = useState(0)
+    useEffect(() => {
+        const sec = box.current?.parentElement
+        if (!sec) return
+        const calc = () => {
+            const r = sec.getBoundingClientRect()
+            setDy(centerIt ? Math.round(window.innerHeight / 2 - (r.top + window.scrollY + r.height / 2)) : 0)
+        }
+        const raf = requestAnimationFrame(calc)
+        const ro = new ResizeObserver(calc)
+        ro.observe(sec)
+        window.addEventListener('resize', calc)
+        return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', calc) }
+    }, [centerIt])
     const [tv, setTv] = useState(1) // 標語の案（0=〜せよ 1=〜する）
     const [geo, setGeo] = useState({ W: 0, H: 0, d: '', st: 0 })
     const [len, setLen] = useState(0)
@@ -249,7 +267,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
 
     return (
-        <div ref={box} className="relative w-full flex-1 min-h-[52svh] flex items-center justify-center">
+        <div ref={box} className="relative w-full flex-1 min-h-[52svh] flex items-center justify-center" style={dy ? { top: dy } : undefined}>
             {/* 写真を押すと作品一覧へ（12/9 本人） */}
             <Link href={`/${lang}/works`} aria-label={lang === 'ja' ? '作品' : 'Works'} className="block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
