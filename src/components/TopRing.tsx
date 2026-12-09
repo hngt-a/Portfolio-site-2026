@@ -106,7 +106,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
 
     return (
-        <div ref={box} className="relative w-full min-h-[calc(100svh-21rem)] flex items-center justify-center">
+        <div ref={box} className="relative w-full min-h-[calc(100svh-25rem)] flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 ref={img}
@@ -114,7 +114,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                 width={PHOTO.w}
                 height={PHOTO.h}
                 alt={PHOTO.alt}
-                className="block h-auto w-auto max-h-[44svh] max-w-[62vw] select-none"
+                className="block h-auto w-auto max-h-[40svh] max-w-[62vw] select-none"
                 draggable={false}
             />
             <svg

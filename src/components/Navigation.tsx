@@ -21,6 +21,7 @@ const navItems = [
 const labelOf = (item: (typeof navItems)[number], lang: string) => (lang === 'ja' ? item.ja : item.label)
 
 const INSTAGRAM_URL = 'https://www.instagram.com/shin.hanagata'
+const X_URL = 'https://x.com/a_hngt' // contact ページと同じ
 
 const InstagramIcon = ({ className }: { className?: string }) => (
     <svg
@@ -56,7 +57,7 @@ export const Navigation = ({ lang }: { lang: string }) => {
         <>
             <nav className="w-full py-6 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0 mix-blend-difference text-white">
                 {/* 名前：日本語サイトは「花形槙」を Songti で（12/9 本人）。英語は今の筆記体 */}
-                <div className={cn("relative group", lang === 'ja' ? "font-chimeria not-italic text-[1.9rem] tracking-[0.15em]" : "font-pinyon text-[2.475rem]")}>
+                <div className={cn("relative group", lang === 'ja' ? "font-chimeria italic text-[1.9rem] tracking-[0.15em]" : "font-pinyon text-[2.475rem]")}>
                     <Link href={`/${lang}`} className="hover:!text-white hover:!bg-transparent hover:opacity-100">
                         {lang === 'ja' ? '花形槙' : 'Shin Hanagata'}
                     </Link>
@@ -172,29 +173,72 @@ export const Navigation = ({ lang }: { lang: string }) => {
     )
 }
 
-// トップの写真の下に並べるメニュー（12/9）。2段：Upcoming・Works・CV ／ Statement・Contact・Instagram。言語の切り替えは右上
+const XIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+)
+
+// トップの写真の下に並べるメニュー（12/9）。3段：作品・CV ／ 告知・ステートメント・連絡先 ／ Instagram・X。言語の切り替えは右上
+// 書体（游ゴシック／Songti）と大きさは、プレビューだけ右下で選べる（12/9 本人「フォントサイズは選べるようにしたい」）
+const MENU_FONTS = [['', '游ゴシック'], ['font-chimeria', 'Songti']] as const
+const MENU_SIZES = [24, 30, 36, 44, 52] as const
 export const TopMenu = ({ lang }: { lang: string }) => {
-    const rows = [navItems.slice(0, 3), navItems.slice(3)]
+    const by = (p: string) => navItems.find((i) => i.path === p)!
+    const rows = [[by('works'), by('cv')], [by('upcoming'), by('statement'), by('contact')]]
+    const [mf, setMf] = React.useState(0)
+    const [ms, setMs] = React.useState(36)
+    const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
+    React.useEffect(() => {
+        const f = Number(window.localStorage.getItem('menuFont') ?? 0)
+        const z = Number(window.localStorage.getItem('menuSize') ?? 36)
+        if (f === 0 || f === 1) setMf(f)
+        if ((MENU_SIZES as readonly number[]).includes(z)) setMs(z)
+    }, [])
+    const pickF = (i: number) => { setMf(i); window.localStorage.setItem('menuFont', String(i)) }
+    const pickS = (z: number) => { setMs(z); window.localStorage.setItem('menuSize', String(z)) }
+    // スマホでは 0.7 倍
+    const size = `clamp(${Math.round(ms * 0.7)}px, ${ms / 13}vw, ${ms}px)`
     return (
-        <nav aria-label="Main" className="top-menu mix-blend-difference text-white -mt-2 mb-10">
-            {rows.map((row, r) => (
-                <ul key={r} className="flex flex-wrap justify-center items-center gap-x-8 md:gap-x-12 gap-y-2 text-2xl md:text-4xl tracking-[0.08em] leading-[1.6]">
-                    {row.map((item) => (
-                        <li key={item.path}>
-                            <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
-                                {labelOf(item, lang)}
-                            </Link>
-                        </li>
-                    ))}
-                    {r === 1 && (
-                        <li>
-                            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
-                                <InstagramIcon className="w-7 h-7 md:w-10 md:h-10" />
-                            </a>
-                        </li>
-                    )}
+        <>
+            <nav aria-label="Main" className={cn("top-menu mix-blend-difference text-white -mt-2 mb-10", MENU_FONTS[mf][0])} style={{ fontSize: size }}>
+                {rows.map((row, r) => (
+                    <ul key={r} className="flex flex-wrap justify-center items-center gap-x-[1.2em] tracking-[0.08em] leading-[1.3]">
+                        {row.map((item) => (
+                            <li key={item.path}>
+                                <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
+                                    {labelOf(item, lang)}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                ))}
+                <ul className="flex justify-center items-center gap-x-[1em] mt-[0.3em]">
+                    <li>
+                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
+                            <InstagramIcon className="w-[0.85em] h-[0.85em]" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60">
+                            <XIcon className="w-[0.75em] h-[0.75em]" />
+                        </a>
+                    </li>
                 </ul>
-            ))}
-        </nav>
+            </nav>
+            {preview && (
+                <div className="fixed right-3 bottom-24 z-50 flex flex-wrap justify-end gap-1 text-[11px] not-italic">
+                    <span className="self-center opacity-70 mr-1">メニュー</span>
+                    {MENU_FONTS.map(([, n], i) => (
+                        <button key={n} onClick={() => pickF(i)}
+                            className={`px-2 py-1 rounded-full border border-white/60 ${i === mf ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{n}</button>
+                    ))}
+                    {MENU_SIZES.map((z) => (
+                        <button key={z} onClick={() => pickS(z)}
+                            className={`px-2 py-1 rounded-full border border-white/60 ${z === ms ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{z}</button>
+                    ))}
+                </div>
+            )}
+        </>
     )
 }
