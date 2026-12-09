@@ -10,13 +10,15 @@ function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
 }
 
+// 日本語サイトはメニューも日本語（12/9 本人）。Upcoming の訳は未定なので英語のまま。連絡先は本人「連絡先？」＝仮
 const navItems = [
-    { label: 'Upcoming', path: 'upcoming' },
-    { label: 'Works', path: 'works' },
-    { label: 'CV', path: 'cv' },
-    { label: 'Statement', path: 'statement' },
-    { label: 'Contact', path: 'contact' },
+    { label: 'Upcoming', ja: 'Upcoming', path: 'upcoming' },
+    { label: 'Works', ja: '作品', path: 'works' },
+    { label: 'CV', ja: 'CV', path: 'cv' },
+    { label: 'Statement', ja: 'ステートメント', path: 'statement' },
+    { label: 'Contact', ja: '連絡先', path: 'contact' },
 ]
+const labelOf = (item: (typeof navItems)[number], lang: string) => (lang === 'ja' ? item.ja : item.label)
 
 const INSTAGRAM_URL = 'https://www.instagram.com/shin.hanagata'
 
@@ -60,8 +62,8 @@ export const Navigation = ({ lang }: { lang: string }) => {
                 </div>
 
                 {/* DESKTOP MENU (> 700px) */}
-                <ul className={cn("hidden gap-4 text-sm items-center", !isTop && "min-[740px]:flex")}>
-                    {navItems.map((item) => {
+                <ul className={cn("hidden gap-4 text-sm items-center", isTop ? "flex" : "min-[740px]:flex")}>
+                    {!isTop && navItems.map((item) => {
                         const href = item.path === '' ? `/${lang}` : `/${lang}/${item.path}`
                         const isActive = pathname === href || pathname.startsWith(href + '/')
 
@@ -74,13 +76,13 @@ export const Navigation = ({ lang }: { lang: string }) => {
                                         isActive ? "underline font-bold opacity-100" : "opacity-100"
                                     )}
                                 >
-                                    {item.label}
+                                    {labelOf(item, lang)}
                                 </Link>
                             </li>
                         )
                     })}
-                    {/* Instagram */}
-                    <li>
+                    {/* Instagram（トップでは真ん中のメニューにある） */}
+                    <li className={cn(isTop && "hidden")}>
                         <a
                             href={INSTAGRAM_URL}
                             target="_blank"
@@ -137,7 +139,7 @@ export const Navigation = ({ lang }: { lang: string }) => {
                                         isActive ? "underline font-bold" : ""
                                     )}
                                 >
-                                    {item.label}
+                                    {labelOf(item, lang)}
                                 </Link>
                             </li>
                         )
@@ -169,30 +171,29 @@ export const Navigation = ({ lang }: { lang: string }) => {
     )
 }
 
-// トップの写真の下に並べるメニュー（12/9）。言語の切り替えもここに
+// トップの写真の下に並べるメニュー（12/9）。2段：Upcoming・Works・CV ／ Statement・Contact・Instagram。言語の切り替えは右上
 export const TopMenu = ({ lang }: { lang: string }) => {
-    const other = lang === 'en' ? 'ja' : 'en'
+    const rows = [navItems.slice(0, 3), navItems.slice(3)]
     return (
-        <nav aria-label="Main" className="mix-blend-difference text-white -mt-4 mb-10">
-            <ul className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm md:text-base tracking-[0.12em]">
-                {navItems.map((item) => (
-                    <li key={item.path}>
-                        <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
-                            {item.label}
-                        </Link>
-                    </li>
-                ))}
-                <li>
-                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
-                        <InstagramIcon className="w-5 h-5" />
-                    </a>
-                </li>
-                <li>
-                    <Link href={`/${other}`} className="border border-white rounded-full w-8 h-8 flex items-center justify-center text-xs hover:bg-white hover:text-black transition-all">
-                        {other.toUpperCase()}
-                    </Link>
-                </li>
-            </ul>
+        <nav aria-label="Main" className="mix-blend-difference text-white mt-2 mb-12">
+            {rows.map((row, r) => (
+                <ul key={r} className="flex flex-wrap justify-center items-center gap-x-8 md:gap-x-12 gap-y-2 text-2xl md:text-4xl tracking-[0.08em] leading-[1.6]">
+                    {row.map((item) => (
+                        <li key={item.path}>
+                            <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
+                                {labelOf(item, lang)}
+                            </Link>
+                        </li>
+                    ))}
+                    {r === 1 && (
+                        <li>
+                            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
+                                <InstagramIcon className="w-6 h-6 md:w-8 md:h-8" />
+                            </a>
+                        </li>
+                    )}
+                </ul>
+            ))}
         </nav>
     )
 }
