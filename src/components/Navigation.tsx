@@ -46,7 +46,7 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 // トップの見え方をプレビューで切り替える（12/9 本人「全部トグルできるようにしたい」）
 // menu：0 写真の下（今の形）／1 右上（ほかのページと同じ）／2 下に一列／3 無し（写真を押すと作品へ）／4 右上に ▶ だけ（押すと ▼ になって開く。PC もスマホも。12/9 本人）。name：1 花形槙を出す／0 出さない
 // ringMenu：写真か輪にホバーすると標語がメニューに変わる（1 する／0 しない）。scroll：スクロールした先に縦のメニュー（1 出す／2 スマホだけ／0 出さない）（12/9 本人「ホバー＝PC、下スクロール＝スマホ」）
-const LAYOUT0 = { menu: 0, name: 1, ringMenu: 1, scroll: 2 }
+const LAYOUT0 = { menu: 4, name: 1, ringMenu: 1, scroll: 1 } // 12/9 21:56 本人の規定：▶だけ・名前を出す・ホバーで輪がメニュー・縦メニューを出す
 type Layout = typeof LAYOUT0
 const PREVIEW = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
 export function useTopLayout(): [Layout, (v: Partial<Layout>) => void] {

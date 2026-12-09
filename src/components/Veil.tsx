@@ -14,13 +14,13 @@ export function Veil() {
     const path = usePathname() || '/'
     const top = /^\/[a-z]{2}\/?$/.test(path)
     const [v, setV] = useState(4)
-    const [sc, setSc] = useState(9)
+    const [sc, setSc] = useState(6) // 既定＝特大（12/9 21:56 本人の規定）
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
 
     useEffect(() => {
         const q = new URLSearchParams(window.location.search).get('veil')
         const qs = new URLSearchParams(window.location.search).get('scale')
-        const m = Number(qs ?? window.localStorage.getItem('scale') ?? 9)
+        const m = Number(qs ?? window.localStorage.getItem('scale') ?? 6)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (SCALES.some(([x]) => x === m)) setSc(m)
         // 12/9 本人「文字の下だけ不透明な黒」で決定＝ボタンは閉じた。?veil= で比べることだけ残す

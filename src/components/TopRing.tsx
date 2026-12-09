@@ -43,7 +43,8 @@ type Motion = {
     wide: number // 横長の倍率（12/9 本人「横長スライダーもつけたい」）。横長・一辺一句は句が辺に収まるよう自動なので効かない
 }
 // 既定＝12/9 19:29 本人のパネルの値（ブラウン・14秒・ゆらぎ5・戻る力3・逆回転あり・点滅20回/秒・290ms・1文字）
-const MOTION0: Motion = { mode: 1, lap: 14, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 20, blen: 290, bn: 1, bon: 1, skew: 40, ji: 1, tall: 1.6, wide: 1 }
+// 既定＝12/9 21:56 本人のスクショの値（「今日はこれを規定として終了」）：一定・1周300秒・点滅0.3回/秒・20ms・1文字・傾き0・縦1・横1.3・字形 通常
+const MOTION0: Motion = { mode: 0, lap: 300, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 0.3, blen: 20, bn: 1, bon: 1, skew: 0, ji: 0, tall: 1, wide: 1.3 }
 const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     // [キー, 名前, 最小, 最大, 刻み, どのモードで出すか]
     ['lap', '1周の秒数', 2, 300, 1, [0, 1, 2, 3]],
@@ -67,7 +68,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const img = useRef<HTMLImageElement>(null)
     const pathRef = useRef<SVGPathElement>(null)
     const unitRef = useRef<SVGTextElement>(null)
-    const [shape, setShape] = useState(1) // 既定＝四角（12/9 本人「四角がどっちかというといい」）
+    const [shape, setShape] = useState(0) // 既定＝楕円（12/9 21:56 本人の規定）
     const [fs, setFs] = useState(28)
     const [jf, setJf] = useState(0)
     const [mo, setMo] = useState<Motion>(MOTION0)
@@ -92,7 +93,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         window.addEventListener('resize', calc)
         return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', calc) }
     }, [centerIt])
-    const [tv, setTv] = useState(2) // 標語の案（0=〜せよ 1=〜する 2=〜たちへ 3=〜捧ぐ）。既定＝〜たちへ（12/9 英語を DEAR ALL… に決めたので）
+    const [tv, setTv] = useState(0) // 標語の案（0=〜せよ 1=〜する 2=〜たちへ 3=〜捧ぐ）。既定＝〜せよ（12/9 21:56 本人の規定）
     const [geo, setGeo] = useState({ W: 0, H: 0, d: '', st: 0 })
     const [len, setLen] = useState(0)
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
@@ -116,12 +117,12 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const text = menuOn ? menuSegs.join('') : slogan
 
     useEffect(() => {
-        const s = Number(window.localStorage.getItem('topShape2') ?? 1)
+        const s = Number(window.localStorage.getItem('topShape2') ?? 0)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (s === 0 || s === 1) setShape(s)
         const f = Number(window.localStorage.getItem('ringFont') ?? 0)
         if (f >= 0 && f < JA_FONTS.length) setJf(f)
-        const t = Number(window.localStorage.getItem('ringText') ?? 2)
+        const t = Number(window.localStorage.getItem('ringText') ?? 0)
         if (t >= 0 && t < JA_TEXTS.length) setTv(t)
         try {
             const m = JSON.parse(window.localStorage.getItem('ringMotion') ?? 'null')
