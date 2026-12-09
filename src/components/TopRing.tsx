@@ -19,7 +19,7 @@ const TEXT = {
 const LAPS_TEXT = 3 // 一周に標語が何回入るか（12/9 本人「もっと小さく、2/3位」＝2→3）
 // 輪の動き（12/9 本人「回転速度をブラウンノイズ的に変える、カクカク移動するパターンの2つがみたい。1文字ずつたまに点滅」）
 // プレビューだけ左下「動き」で全部いじれる。決まったら既定値をここで書き換える
-const MODES = ['一定', 'ブラウン', 'カクカク'] as const
+const MODES = ['一定', 'ブラウン', 'カクカク', 'ブラウン＋カクカク'] as const
 type Motion = {
     mode: number
     lap: number // 基本の速さ＝1周の秒数
@@ -33,21 +33,23 @@ type Motion = {
     blink: number // 点滅：1秒あたりの回数（0＝点滅なし）
     blen: number // 点滅：消えている時間（ms）
     bn: number // 点滅：一度に消える文字数
+    bon: number // 点滅のオン・オフ（12/9 本人「明滅もトグルしたい」）
 }
-const MOTION0: Motion = { mode: 0, lap: 60, vol: 1, pull: 0.5, rev: 0, step: 1, hold: 600, move: 0, jit: 0.5, blink: 0, blen: 120, bn: 1 }
+// 既定＝12/9 19:29 本人のパネルの値（ブラウン・14秒・ゆらぎ5・戻る力3・逆回転あり・点滅20回/秒・290ms・1文字）
+const MOTION0: Motion = { mode: 1, lap: 14, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 20, blen: 290, bn: 1, bon: 1 }
 const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     // [キー, 名前, 最小, 最大, 刻み, どのモードで出すか]
-    ['lap', '1周の秒数', 5, 300, 1, [0, 1, 2]],
-    ['vol', 'ゆらぎの強さ', 0, 5, 0.1, [1]],
-    ['pull', '戻る力', 0, 3, 0.05, [1]],
-    ['rev', '逆回転あり', 0, 1, 1, [1]],
-    ['step', '一歩（文字）', 0.25, 8, 0.25, [2]],
-    ['hold', '止まる ms', 0, 4000, 10, [2]],
-    ['move', '動く ms', 0, 1500, 10, [2]],
-    ['jit', 'ばらつき', 0, 1, 0.05, [2]],
-    ['blink', '点滅 回/秒', 0, 20, 0.1, [0, 1, 2]],
-    ['blen', '点滅 ms', 20, 2000, 10, [0, 1, 2]],
-    ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2]],
+    ['lap', '1周の秒数', 2, 300, 1, [0, 1, 2, 3]],
+    ['vol', 'ゆらぎの強さ', 0, 15, 0.1, [1, 3]],
+    ['pull', '戻る力', 0, 10, 0.05, [1, 3]],
+    ['rev', '逆回転あり', 0, 1, 1, [1, 3]],
+    ['step', '一歩（文字）', 0.25, 8, 0.25, [2, 3]],
+    ['hold', '止まる ms', 0, 4000, 10, [2, 3]],
+    ['move', '動く ms', 0, 1500, 10, [2, 3]],
+    ['jit', 'ばらつき', 0, 1, 0.05, [2, 3]],
+    ['blink', '点滅 回/秒', 0, 60, 0.1, [0, 1, 2, 3]],
+    ['blen', '点滅 ms', 20, 2000, 10, [0, 1, 2, 3]],
+    ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2, 3]],
 ]
 
 export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
@@ -137,7 +139,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
         let raf = 0, off = 0, last = performance.now()
         let v = 1 // ブラウン：基本の速さに対する倍率
-        let phase: 'hold' | 'move' = 'hold', until = last, from = 0, to = 0, t0 = last
+        let vo = 0 // ブラウン＋カクカク：見えない「本当の位置」。見える位置はこれに一歩ずつ追いつく
+        let moving = false, until = last, from = 0, to = 0, t0 = last
         const off2 = new Map<Element, number>() // 点滅中の文字 → 戻す時刻
         const gauss = () => Math.sqrt(-2 * Math.log(Math.random() || 1e-9)) * Math.cos(2 * Math.PI * Math.random())
         const tick = (now: number) => {
@@ -145,30 +148,35 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
             const dt = Math.min(0.1, (now - last) / 1000)
             last = now
             const base = len / m.lap // px/秒
-            if (m.mode === 1) {
+            if (m.mode === 1 || m.mode === 3) {
                 v += m.pull * (1 - v) * dt + m.vol * Math.sqrt(dt) * gauss()
                 if (!m.rev && v < 0) v = 0
-                off += base * v * dt
-            } else if (m.mode === 2) {
-                if (phase === 'hold' && now >= until) {
-                    phase = 'move'; from = off; to = off + m.step * charLen; t0 = now
+            }
+            if (m.mode === 0) off += base * dt
+            else if (m.mode === 1) off += base * v * dt
+            else {
+                const q = m.step * charLen
+                if (m.mode === 3) vo += base * v * dt
+                else vo = off
+                if (!moving && now >= until) {
+                    from = off
+                    to = m.mode === 2 ? off + q : Math.round(vo / q) * q
+                    t0 = now
+                    moving = true
                 }
-                if (phase === 'move') {
+                if (moving) {
                     const k = m.move <= 0 ? 1 : Math.min(1, (now - t0) / m.move)
-                    off = from + (to - from) * (k < 1 ? k * k * (3 - 2 * k) : 1)
+                    off = from + (to - from) * (k * k * (3 - 2 * k))
                     if (k >= 1) {
-                        phase = 'hold'
+                        moving = false
                         until = now + m.hold * (1 + m.jit * (Math.random() * 2 - 1))
                     }
                 }
-            } else {
-                off += base * dt
             }
-            off = ((off % unit) + unit) % unit
-            if (m.mode === 2 && phase === 'move') { from = ((from % unit) + unit) % unit; to = from + m.step * charLen; if (off < from) off = from }
-            tp.setAttribute('startOffset', String(off - unit))
+            const shown = ((off % unit) + unit) % unit
+            tp.setAttribute('startOffset', String(shown - unit))
             // 点滅：1文字（〜数文字）ずつ、たまに消える
-            if (m.blink > 0 && chars.length && Math.random() < m.blink * dt) {
+            if (m.bon && m.blink > 0 && chars.length && Math.random() < m.blink * dt) {
                 const i = Math.floor(Math.random() * chars.length)
                 for (let j = 0; j < m.bn; j++) {
                     const c = chars[(i + j) % chars.length]
@@ -251,11 +259,13 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
             )}
             {preview && panel && (
                 <div className="fixed left-3 bottom-12 z-50 w-[300px] max-w-[92vw] rounded-lg bg-black/85 border border-white/30 p-3 text-[11px] not-italic leading-tight">
-                    <div className="flex gap-1 mb-2">
+                    <div className="flex flex-wrap gap-1 mb-2">
                         {MODES.map((n, i) => (
                             <button key={n} onClick={() => setMo({ ...mo, mode: i })}
                                 className={`px-2 py-1 rounded-full border border-white/60 ${i === mo.mode ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{n}</button>
                         ))}
+                        <button onClick={() => setMo({ ...mo, bon: mo.bon ? 0 : 1 })}
+                            className={`px-2 py-1 rounded-full border border-white/60 ${mo.bon ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>点滅 {mo.bon ? 'ON' : 'OFF'}</button>
                         <button onClick={() => setMo(MOTION0)} className="ml-auto px-2 py-1 rounded-full border border-white/30 opacity-70">戻す</button>
                     </div>
                     {SLIDERS.filter(([, , , , , ms]) => ms.includes(mo.mode)).map(([k, n, lo, hi, st]) => (
