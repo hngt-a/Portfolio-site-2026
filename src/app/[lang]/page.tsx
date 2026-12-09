@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { getWorkItems } from '@/lib/content'
 import { WorksGrid } from '@/components/WorksGrid'
+import { TopRing } from '@/components/TopRing'
 import type { Metadata } from 'next'
 import { DESCRIPTION, SITE_TITLE, alternates, safeLang as toLang } from '@/lib/seo'
 
@@ -34,19 +35,13 @@ export default async function TopPage({
 
     return (
         <div className="space-y-8">
-            {/* トップ：標語 → そのまま Statement へ */}
-            <section className="font-chimeria min-h-[calc(100svh-9rem)] flex flex-col justify-center items-center text-center not-italic select-none">
-                <h1 className="font-bold tracking-[0.06em] leading-[1.1] whitespace-nowrap text-[clamp(1.35rem,6vw,4.2rem)]">
-                    TWIST THIS BODY
-                    <br />
-                    DEMOTE THIS REALITY
-                </h1>
-                <p className="mt-6 font-bold tracking-[0.2em] text-[clamp(0.85rem,2.6vw,1.6rem)]">
-                    肉体を捻転せよ。現実を降格させよ。
-                </p>
+            {/* トップ：写真のまわりを標語が回る → Statement へ（12/9） */}
+            <section className="flex flex-col items-center select-none">
+                <h1 className="sr-only">TWIST THIS BODY / DEMOTE THIS REALITY — 肉体を捻転せよ。現実を降格させよ。</h1>
+                <TopRing lang={safeLang} />
                 <Link
                     href={`/${safeLang}/statement`}
-                    className="mt-12 text-sm tracking-[0.3em] underline underline-offset-8 decoration-1 px-2"
+                    className="font-chimeria not-italic -mt-6 mb-8 text-sm tracking-[0.3em] underline underline-offset-8 decoration-1 px-2"
                 >
                     STATEMENT →
                 </Link>

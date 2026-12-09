@@ -259,3 +259,15 @@ html[data-veil="9"][data-top="0"] main {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
+/* トップの回る標語：英字＝Songti、日本語＝游ゴシック Bold */
+.ring-en {
+  font-family: "Songti TC", "Songti SC", var(--font-serif-tc), "Noto Serif TC", serif;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.ring-ja {
+  font-family: "YuGothicBold", "Yu Gothic", "YuGothic", "游ゴシック体", "游ゴシック", var(--font-noto), sans-serif;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
