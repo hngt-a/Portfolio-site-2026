@@ -45,8 +45,8 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 
 // トップの見え方をプレビューで切り替える（12/9 本人「全部トグルできるようにしたい」）
 // menu：0 写真の下（今の形）／1 右上（ほかのページと同じ）／2 下に一列／3 無し（写真を押すと作品へ）／4 右上に ▶ だけ（押すと ▼ になって開く。PC もスマホも。12/9 本人）。name：1 花形槙を出す／0 出さない
-// ringMenu：輪にホバーすると標語がメニューに変わる（1 する／0 しない）。scroll：スクロールした先に縦のメニュー（1 出す／0 出さない）（12/9 本人）
-const LAYOUT0 = { menu: 0, name: 1, ringMenu: 1, scroll: 0 }
+// ringMenu：写真か輪にホバーすると標語がメニューに変わる（1 する／0 しない）。scroll：スクロールした先に縦のメニュー（1 出す／2 スマホだけ／0 出さない）（12/9 本人「ホバー＝PC、下スクロール＝スマホ」）
+const LAYOUT0 = { menu: 0, name: 1, ringMenu: 1, scroll: 2 }
 type Layout = typeof LAYOUT0
 const PREVIEW = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
 export function useTopLayout(): [Layout, (v: Partial<Layout>) => void] {
@@ -304,13 +304,13 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                         ))}
                     </div>
                     <div className="flex flex-wrap justify-end gap-1">
-                        <span className="self-center opacity-70 mr-1">輪にホバーでメニュー</span>
+                        <span className="self-center opacity-70 mr-1">ホバーで輪がメニュー</span>
                         {['する', 'しない'].map((n, i) => (
                             <button key={n} onClick={() => setTl({ ringMenu: i === 0 ? 1 : 0 })} className={btn((i === 0) === (tl.ringMenu === 1))}>{n}</button>
                         ))}
                         <span className="self-center opacity-70 ml-2 mr-1">スクロールで縦メニュー</span>
-                        {['出す', '出さない'].map((n, i) => (
-                            <button key={n} onClick={() => setTl({ scroll: i === 0 ? 1 : 0 })} className={btn((i === 0) === (tl.scroll === 1))}>{n}</button>
+                        {([['出す', 1], ['スマホだけ', 2], ['出さない', 0]] as const).map(([n, v]) => (
+                            <button key={n} onClick={() => setTl({ scroll: v })} className={btn(tl.scroll === v)}>{n}</button>
                         ))}
                     </div>
                     <div className="flex flex-wrap justify-end gap-1">
@@ -332,9 +332,19 @@ export const TopMenu = ({ lang }: { lang: string }) => {
 // スクロールした先に縦に並ぶメニュー（12/9 本人「スクロールしたら縦にメニューが並んでるとかはありかも」）
 export const TopScrollMenu = ({ lang }: { lang: string }) => {
     const [tl] = useTopLayout()
-    if (tl.scroll !== 1) return null
+    // スクロールして見えてきたら、ふっと現れる
+    const ref = React.useRef<HTMLElement>(null)
+    const [seen, setSeen] = React.useState(false)
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el) return
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSeen(true) }, { threshold: 0.25 })
+        io.observe(el)
+        return () => io.disconnect()
+    }, [tl.scroll])
+    if (tl.scroll === 0) return null
     return (
-        <nav aria-label="Menu" className="top-menu menu-gothic mix-blend-difference text-white flex justify-center py-[18svh]">
+        <nav ref={ref} aria-label="Menu" className={cn("top-menu menu-gothic mix-blend-difference text-white flex justify-center py-[18svh] transition-all duration-700", tl.scroll === 2 && "min-[740px]:hidden", seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6")}>
             <ul className="flex flex-col items-center gap-[0.6em] tracking-[0.08em] leading-[1.4]" style={{ fontSize: px(28) }}>
                 {MENU_ORDER.map((item) => (
                     <li key={item.path}>

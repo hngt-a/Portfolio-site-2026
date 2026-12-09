@@ -99,7 +99,14 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const slogan = lang === 'ja' ? JA_TEXTS[tv] : EN_TEXTS[tv]
     // 輪にホバーすると標語がメニューに変わる（12/9 本人「文字にホバーしたら、文字がメニューに変わるようにする？」）
     const router = useRouter()
-    const [hov, setHov] = useState(false)
+    const [hov, setHovRaw] = useState(false)
+    // 写真と輪のどちらに触れていてもメニュー。間を移る時にちらつかないよう、離れてから少し待って戻す（12/9 本人「写真にホバーしたら円にメニューが現れる」）
+    const hovT = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const setHov = (on: boolean) => {
+        if (hovT.current) clearTimeout(hovT.current)
+        if (on) setHovRaw(true)
+        else hovT.current = setTimeout(() => { setHovRaw(false); setHp(null) }, 180)
+    }
     const [hp, setHp] = useState<string | null>(null) // いま指している項目
     const menuOn = tl.ringMenu === 1 && hov
     const sep = lang === 'ja' ? '・' : ' ・ '
@@ -177,7 +184,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     useEffect(() => {
         const p = pathRef.current, u = unitRef.current, g = textRef.current
         if (!p || !u || !g || !len) return
-        const ji = moRef.current.ji
+        // メニューの時は横に伸ばさない（伸ばすと字が重なる・12/9 本人「ホバー時は横長にせず1倍で」）
+        const ji = menuOn && moRef.current.ji === 2 ? 0 : moRef.current.ji
         const laps = ji === 2 ? 2 : LAPS_TEXT // 横長は一周に標語2回＝一辺に一句
         const unit = len / laps
         const chars = Array.from(g.querySelectorAll('text'))
@@ -210,7 +218,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const place = (shown: number, m: Motion) => {
             const skew = m.ji === 0 ? 0 : m.ji === 1 ? -m.skew : m.skew // 通常＝斜めにしない（12/9 本人）
             const sy = m.ji === 1 ? m.tall : 1
-            const wx = m.ji === 2 ? 1 : m.wide || 1
+            const wx = m.ji === 2 || menuOn ? 1 : m.wide || 1
             for (let k = 0; k < chars.length; k++) {
                 const c = Math.floor(k / n), i = k % n
                 const d = (((shown + shift + c * unit + ctr[i]) % len) + len) % len
@@ -275,7 +283,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         }
         raf = requestAnimationFrame(tick)
         return () => { cancelAnimationFrame(raf); offRef.current = off; for (const c of off2.keys()) c.removeAttribute('opacity') }
-    }, [len, lang, text, mo.ji, geo.st])
+    }, [len, lang, text, mo.ji, geo.st, menuOn])
 
     const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
     // 指した所にいちばん近い文字の項目（文字が細いので、帯のどこを押しても一番近い項目へ）
@@ -294,7 +302,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     return (
         <div ref={box} className="relative w-full flex-1 min-h-[52svh] flex items-center justify-center" style={dy ? { top: dy } : undefined}>
             {/* 写真を押すと作品一覧へ（12/9 本人） */}
-            <Link href={`/${lang}/works`} aria-label={lang === 'ja' ? '作品' : 'Works'} className="block">
+            <Link href={`/${lang}/works`} aria-label={lang === 'ja' ? '作品' : 'Works'} className="block"
+                onMouseEnter={() => tl.ringMenu === 1 && setHov(true)} onMouseLeave={() => setHov(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 ref={img}
@@ -302,7 +311,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                 width={PHOTO.w}
                 height={PHOTO.h}
                 alt={PHOTO.alt}
-                className="block h-auto w-auto max-h-[40svh] max-w-[62vw] select-none transition-[filter] duration-300 hover:invert" // 写真にホバーすると色が反転（12/9 本人）
+                className="block h-auto w-auto max-h-[40svh] max-w-[62vw] select-none"
                 draggable={false}
             />
             </Link>
@@ -320,7 +329,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                     {text}
                 </text>
                 {len > 0 && (
-                    <g onMouseEnter={() => setHov(true)} onMouseLeave={() => { setHov(false); setHp(null) }}
+                    <g onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
                         onMouseMove={(e) => setHp(nearest(e.clientX, e.clientY))}
                         onClick={(e) => {
                             if (tl.ringMenu !== 1) return
@@ -332,7 +341,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                         {/* 輪の帯：ここに触れるとメニューに変わる（文字の隙間でも反応するよう、見えない太い線） */}
                         {tl.ringMenu === 1 && <path d={geo.d} fill="none" stroke="#000" strokeOpacity={0} strokeWidth={fs * 2.4} pointerEvents="stroke" />}
                         <g ref={textRef} className={fontClass} fontSize={fs} fill="#fff" style={{ fontStyle: 'normal' }}>
-                            {Array.from(text.repeat(mo.ji === 2 ? 2 : LAPS_TEXT)).map((ch, i) => {
+                            {Array.from(text.repeat(mo.ji === 2 && !menuOn ? 2 : LAPS_TEXT)).map((ch, i) => {
                                 const p = menuOn ? menuPath[i % menuPath.length] : undefined
                                 return (
                                     <text key={i} textAnchor="middle" dominantBaseline="middle" data-path={p}
