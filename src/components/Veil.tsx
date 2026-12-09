@@ -8,12 +8,12 @@ import { useEffect, useState } from 'react'
 // 5〜7 は上に敷かず、背景の配色そのものを変える（ReactionBackground が読む）
 // 模様の大きさ（画面の 1/n で計算）。12/9 本人「もっと模様拡大したい」
 const SCALES = [[6, '特大'], [9, '超特大'], [11, 'もっと'], [13, '最大']] as const // 18 だと計算の格子が小さすぎて模様が消えた
-const PATTERNS = ['なし', '薄い黒', '濃い黒', 'ぼかし', '文字の下だけ黒', '配色を暗く', '緑と灰を黒に', 'ライトグレーに', 'ぼかし＋濃い黒', '文字の下だけ ぼかし＋黒'] as const
+const PATTERNS = ['なし', '薄い黒', '濃い黒', 'ぼかし', '文字の下だけ不透明な黒', '配色を暗く', '緑と灰を黒に', 'ライトグレーに', 'ぼかし＋濃い黒', '文字の下だけ ぼかし＋黒'] as const
 
 export function Veil() {
     const path = usePathname() || '/'
     const top = /^\/[a-z]{2}\/?$/.test(path)
-    const [v, setV] = useState(1)
+    const [v, setV] = useState(4)
     const [sc, setSc] = useState(9)
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
 
@@ -24,7 +24,7 @@ export function Veil() {
         const m = Number(qs ?? window.localStorage.getItem('scale') ?? 9)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (SCALES.some(([x]) => x === m)) setSc(m)
-        const n = Number(q ?? saved ?? 1)
+        const n = Number(q ?? saved ?? 4)
         // 保存値は画面に出てから読む（サーバーの描画とずらさないため）
         if (n >= 0 && n < PATTERNS.length) setV(n)
     }, [])
