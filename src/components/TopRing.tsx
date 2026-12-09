@@ -35,7 +35,7 @@ type Motion = {
     bn: number // 点滅：一度に消える文字数
     bon: number // 点滅のオン・オフ（12/9 本人「明滅もトグルしたい」）
     skew: number // 文字の傾き（度）。12/9 本人「ありえないくらいイタリックにする」
-    ji: number // 字形（12/9 本人）：0 通常／1 逆向きの斜体＋縦長／2 横長・一辺に一句
+    ji: number // 字形（12/9 本人）：0 通常（斜めにしない）／1 逆向きの斜体＋縦長／2 横長・一辺に一句
     tall: number // 縦長の倍率
 }
 // 既定＝12/9 19:29 本人のパネルの値（ブラウン・14秒・ゆらぎ5・戻る力3・逆回転あり・点滅20回/秒・290ms・1文字）
@@ -175,7 +175,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const corner = geo.st ? Math.max(0, (len - geo.st) / 4) : 0
         const shift = -corner / 2
         const place = (shown: number, m: Motion) => {
-            const skew = m.ji === 1 ? -m.skew : m.skew
+            const skew = m.ji === 0 ? 0 : m.ji === 1 ? -m.skew : m.skew // 通常＝斜めにしない（12/9 本人）
             const sy = m.ji === 1 ? m.tall : 1
             for (let k = 0; k < chars.length; k++) {
                 const c = Math.floor(k / n), i = k % n
