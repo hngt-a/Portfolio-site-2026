@@ -41,7 +41,7 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 )
 
 // トップの見え方をプレビューで切り替える（12/9 本人「全部トグルできるようにしたい」）
-// menu：0 写真の下（今の形）／1 右上（ほかのページと同じ）／2 下に一列／3 無し（写真を押すと作品へ）。name：1 花形槙を出す／0 出さない
+// menu：0 写真の下（今の形）／1 右上（ほかのページと同じ）／2 下に一列／3 無し（写真を押すと作品へ）／4 右上に ▶ だけ（押すと ▼ になって開く。PC もスマホも。12/9 本人）。name：1 花形槙を出す／0 出さない
 const LAYOUT0 = { menu: 0, name: 1 }
 type Layout = typeof LAYOUT0
 const PREVIEW = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
@@ -83,6 +83,9 @@ export const Navigation = ({ lang }: { lang: string }) => {
     const [tl] = useTopLayout()
     const isTop = isTopPage && tl.menu !== 1 // 「右上」を選んだ時は、トップでもほかのページと同じヘッダー
     const hideName = isTopPage && tl.name === 0
+    const toggleMode = isTopPage && tl.menu === 4
+    const [openT, setOpenT] = React.useState(false)
+    React.useEffect(() => { setOpenT(false) }, [pathname, toggleMode])
 
     return (
         <>
@@ -126,6 +129,15 @@ export const Navigation = ({ lang }: { lang: string }) => {
                             <InstagramIcon className="w-5 h-5" />
                         </a>
                     </li>
+                    {/* ▶ を押すと ▼ になってメニューが開く（トップで「▶だけ」を選んだ時） */}
+                    {toggleMode && (
+                        <li>
+                            <button onClick={() => setOpenT(!openT)} aria-expanded={openT} aria-label={lang === 'ja' ? 'メニュー' : 'Menu'}
+                                className="w-8 h-8 flex items-center justify-center text-[15px] leading-none hover:opacity-60" style={{ fontVariantEmoji: 'text' } as React.CSSProperties}>
+                                {openT ? '\u25BC\uFE0E' : '\u25B6\uFE0E'}
+                            </button>
+                        </li>
+                    )}
                     {/* Language Switcher */}
                     <li>
                         <Link
@@ -150,6 +162,23 @@ export const Navigation = ({ lang }: { lang: string }) => {
                     </div>
                 </button>
             </nav>
+            {/* ▶ で開くメニュー。写真や輪に重なっても読めるよう黒地にする */}
+            {toggleMode && openT && (
+                <ul className="top-menu menu-gothic fixed right-4 md:right-8 top-[5.5rem] z-50 bg-black/90 text-white px-4 py-3 flex flex-col items-end gap-1 tracking-[0.08em] leading-[1.5]" style={{ fontSize: '20px' }}>
+                    {[...navItems.filter((i) => i.path === 'works' || i.path === 'cv'), ...navItems.filter((i) => i.path !== 'works' && i.path !== 'cv')].map((item) => (
+                        <li key={item.path}>
+                            <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
+                                {labelOf(item, lang)}
+                            </Link>
+                        </li>
+                    ))}
+                    <li className="flex gap-4 pt-1">
+                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60"><InstagramIcon className="w-5 h-5" /></a>
+                        <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60"><XIcon className="w-[18px] h-[18px]" /></a>
+                    </li>
+                </ul>
+            )}
+
 
             {/* MOBILE OVERLAY */}
             <div
@@ -216,7 +245,7 @@ const MENU_FONTS = [['menu-gothic', '游ゴシック Bold'], ['font-chimeria', '
 // スマホでは 0.7 倍まで縮む
 const px = (n: number) => `clamp(${Math.round(n * 0.7)}px, ${n / 13}vw, ${n}px)`
 const ROW_SIZE = [36, 24] // 12/9 本人「もうちょい小さく」（44/30→36/24）
-const MENU_POS = ['写真の下', '右上', '下に一列', '無し'] as const
+const MENU_POS = ['写真の下', '右上', '下に一列', '無し', '▶だけ'] as const
 export const TopMenu = ({ lang }: { lang: string }) => {
     const by = (p: string) => navItems.find((i) => i.path === p)!
     const [tl, setTl] = useTopLayout()
