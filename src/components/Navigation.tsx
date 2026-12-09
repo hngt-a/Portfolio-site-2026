@@ -40,6 +40,34 @@ const InstagramIcon = ({ className }: { className?: string }) => (
     </svg>
 )
 
+// トップの見え方をプレビューで切り替える（12/9 本人「全部トグルできるようにしたい」）
+// menu：0 写真の下（今の形）／1 右上（ほかのページと同じ）／2 下に一列／3 無し（写真を押すと作品へ）。name：1 花形槙を出す／0 出さない
+const LAYOUT0 = { menu: 0, name: 1 }
+type Layout = typeof LAYOUT0
+const PREVIEW = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
+export function useTopLayout(): [Layout, (v: Partial<Layout>) => void] {
+    const [l, setL] = React.useState<Layout>(LAYOUT0)
+    React.useEffect(() => {
+        if (!PREVIEW) return
+        const read = () => {
+            try {
+                const v = JSON.parse(window.localStorage.getItem('topLayout') ?? 'null')
+                if (v && typeof v === 'object') setL({ ...LAYOUT0, ...v })
+            } catch { /* 壊れた値は無視 */ }
+        }
+        read()
+        window.addEventListener('toplayout', read)
+        return () => window.removeEventListener('toplayout', read)
+    }, [])
+    const set = (v: Partial<Layout>) => {
+        const n = { ...l, ...v }
+        window.localStorage.setItem('topLayout', JSON.stringify(n))
+        setL(n)
+        window.dispatchEvent(new Event('toplayout'))
+    }
+    return [l, set]
+}
+
 export const Navigation = ({ lang }: { lang: string }) => {
     const pathname = usePathname()
     // const isEn = lang === 'en' // Not strictly needed for top nav if we just link
@@ -51,13 +79,16 @@ export const Navigation = ({ lang }: { lang: string }) => {
     }, [pathname])
 
     // トップ（ランディング）では右上のメニューを出さない。メニューは写真の下（TopMenu）
-    const isTop = /^\/[a-z]{2}\/?$/.test(pathname)
+    const isTopPage = /^\/[a-z]{2}\/?$/.test(pathname)
+    const [tl] = useTopLayout()
+    const isTop = isTopPage && tl.menu !== 1 // 「右上」を選んだ時は、トップでもほかのページと同じヘッダー
+    const hideName = isTopPage && tl.name === 0
 
     return (
         <>
             <nav className="w-full py-6 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0 mix-blend-difference text-white">
                 {/* 名前：日本語サイトは「花形槙」を Songti で（12/9 本人）。英語は今の筆記体 */}
-                <div className={cn("relative group", lang === 'ja' ? "font-chimeria italic text-[1.9rem] tracking-[0.15em]" : "font-pinyon text-[2.475rem]")}>
+                <div className={cn("relative group", hideName && "invisible", lang === 'ja' ? "font-chimeria italic text-[1.9rem] tracking-[0.15em]" : "font-pinyon text-[2.475rem]")}>
                     <Link href={`/${lang}`} className="hover:!text-white hover:!bg-transparent hover:opacity-100">
                         {lang === 'ja' ? '花形槙' : 'Shin Hanagata'}
                     </Link>
@@ -185,21 +216,28 @@ const MENU_FONTS = [['menu-gothic', '游ゴシック Bold'], ['font-chimeria', '
 // スマホでは 0.7 倍まで縮む
 const px = (n: number) => `clamp(${Math.round(n * 0.7)}px, ${n / 13}vw, ${n}px)`
 const ROW_SIZE = [36, 24] // 12/9 本人「もうちょい小さく」（44/30→36/24）
+const MENU_POS = ['写真の下', '右上', '下に一列', '無し'] as const
 export const TopMenu = ({ lang }: { lang: string }) => {
     const by = (p: string) => navItems.find((i) => i.path === p)!
-    const rows = [[by('works'), by('cv')], [by('upcoming'), by('statement'), by('contact')]]
+    const [tl, setTl] = useTopLayout()
+    const rows = tl.menu === 2
+        ? [[by('works'), by('cv'), by('upcoming'), by('statement'), by('contact')]]
+        : [[by('works'), by('cv')], [by('upcoming'), by('statement'), by('contact')]]
+    const size = (r: number) => (tl.menu === 2 ? ROW_SIZE[1] : ROW_SIZE[r])
+    const iconRow = rows.length - 1
     const [mf, setMf] = React.useState(0)
-    const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
     React.useEffect(() => {
         const f = Number(window.localStorage.getItem('menuFont') ?? 0)
         if (f === 0 || f === 1) setMf(f)
     }, [])
     const pickF = (i: number) => { setMf(i); window.localStorage.setItem('menuFont', String(i)) }
+    const btn = (on: boolean) => `px-2 py-1 rounded-full border border-white/60 ${on ? 'bg-white text-black' : 'bg-black/50 text-white'}`
     return (
         <>
+            {(tl.menu === 0 || tl.menu === 2) && (
             <nav aria-label="Main" className={cn("top-menu mix-blend-difference text-white mt-10 mb-2", MENU_FONTS[mf][0])} style={{ fontSize: px(24) }}>
                 {rows.map((row, r) => (
-                    <ul key={r} className="flex flex-wrap justify-center items-center gap-x-[1.2em] tracking-[0.08em] leading-[1.9]" style={{ fontSize: px(ROW_SIZE[r]) }}>
+                    <ul key={r} className="flex flex-wrap justify-center items-center gap-x-[1.2em] tracking-[0.08em] leading-[1.9]" style={{ fontSize: px(size(r)) }}>
                         {row.map((item) => (
                             <li key={item.path}>
                                 <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
@@ -207,7 +245,7 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                                 </Link>
                             </li>
                         ))}
-                        {r === 1 && (<>
+                        {r === iconRow && (<>
                             <li>
                                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
                                     <InstagramIcon className="w-[0.9em] h-[0.9em]" />
@@ -222,13 +260,25 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                     </ul>
                 ))}
             </nav>
-            {preview && (
-                <div className="fixed right-3 bottom-24 z-50 flex flex-wrap justify-end gap-1 text-[11px] not-italic">
-                    <span className="self-center opacity-70 mr-1">メニュー</span>
-                    {MENU_FONTS.map(([, n], i) => (
-                        <button key={n} onClick={() => pickF(i)}
-                            className={`px-2 py-1 rounded-full border border-white/60 ${i === mf ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{n}</button>
-                    ))}
+            )}
+            {PREVIEW && (
+                <div className="fixed right-3 bottom-24 z-50 flex flex-col items-end gap-1 text-[11px] not-italic">
+                    <div className="flex flex-wrap justify-end gap-1">
+                        <span className="self-center opacity-70 mr-1">メニュー位置</span>
+                        {MENU_POS.map((n, i) => (
+                            <button key={n} onClick={() => setTl({ menu: i })} className={btn(i === tl.menu)}>{n}</button>
+                        ))}
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-1">
+                        <span className="self-center opacity-70 mr-1">名前</span>
+                        {['出す', '消す'].map((n, i) => (
+                            <button key={n} onClick={() => setTl({ name: i === 0 ? 1 : 0 })} className={btn((i === 0) === (tl.name === 1))}>{n}</button>
+                        ))}
+                        <span className="self-center opacity-70 ml-2 mr-1">メニュー書体</span>
+                        {MENU_FONTS.map(([, n], i) => (
+                            <button key={n} onClick={() => pickF(i)} className={btn(i === mf)}>{n}</button>
+                        ))}
+                    </div>
                 </div>
             )}
         </>
