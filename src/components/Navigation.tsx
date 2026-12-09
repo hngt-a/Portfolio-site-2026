@@ -19,6 +19,9 @@ const navItems = [
     { label: 'Contact', ja: '連絡先', path: 'contact' },
 ]
 const labelOf = (item: (typeof navItems)[number], lang: string) => (lang === 'ja' ? item.ja : item.label)
+// 並び＝作品・CV・告知・ステートメント・連絡先（トップの輪・縦メニューで使う）
+export const MENU_ORDER = ['works', 'cv', 'upcoming', 'statement', 'contact'].map((p) => navItems.find((i) => i.path === p)!)
+export const menuLabel = labelOf
 
 const INSTAGRAM_URL = 'https://www.instagram.com/shin.hanagata'
 const X_URL = 'https://x.com/a_hngt' // contact ページと同じ
@@ -42,7 +45,8 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 
 // トップの見え方をプレビューで切り替える（12/9 本人「全部トグルできるようにしたい」）
 // menu：0 写真の下（今の形）／1 右上（ほかのページと同じ）／2 下に一列／3 無し（写真を押すと作品へ）／4 右上に ▶ だけ（押すと ▼ になって開く。PC もスマホも。12/9 本人）。name：1 花形槙を出す／0 出さない
-const LAYOUT0 = { menu: 0, name: 1 }
+// ringMenu：輪にホバーすると標語がメニューに変わる（1 する／0 しない）。scroll：スクロールした先に縦のメニュー（1 出す／0 出さない）（12/9 本人）
+const LAYOUT0 = { menu: 0, name: 1, ringMenu: 1, scroll: 0 }
 type Layout = typeof LAYOUT0
 const PREVIEW = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
 export function useTopLayout(): [Layout, (v: Partial<Layout>) => void] {
@@ -300,6 +304,16 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                         ))}
                     </div>
                     <div className="flex flex-wrap justify-end gap-1">
+                        <span className="self-center opacity-70 mr-1">輪にホバーでメニュー</span>
+                        {['する', 'しない'].map((n, i) => (
+                            <button key={n} onClick={() => setTl({ ringMenu: i === 0 ? 1 : 0 })} className={btn((i === 0) === (tl.ringMenu === 1))}>{n}</button>
+                        ))}
+                        <span className="self-center opacity-70 ml-2 mr-1">スクロールで縦メニュー</span>
+                        {['出す', '出さない'].map((n, i) => (
+                            <button key={n} onClick={() => setTl({ scroll: i === 0 ? 1 : 0 })} className={btn((i === 0) === (tl.scroll === 1))}>{n}</button>
+                        ))}
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-1">
                         <span className="self-center opacity-70 mr-1">名前</span>
                         {['出す', '消す'].map((n, i) => (
                             <button key={n} onClick={() => setTl({ name: i === 0 ? 1 : 0 })} className={btn((i === 0) === (tl.name === 1))}>{n}</button>
@@ -312,5 +326,26 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                 </div>
             )}
         </>
+    )
+}
+
+// スクロールした先に縦に並ぶメニュー（12/9 本人「スクロールしたら縦にメニューが並んでるとかはありかも」）
+export const TopScrollMenu = ({ lang }: { lang: string }) => {
+    const [tl] = useTopLayout()
+    if (tl.scroll !== 1) return null
+    return (
+        <nav aria-label="Menu" className="top-menu menu-gothic mix-blend-difference text-white flex justify-center py-[18svh]">
+            <ul className="flex flex-col items-center gap-[0.6em] tracking-[0.08em] leading-[1.4]" style={{ fontSize: px(28) }}>
+                {MENU_ORDER.map((item) => (
+                    <li key={item.path}>
+                        <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">{labelOf(item, lang)}</Link>
+                    </li>
+                ))}
+                <li className="flex gap-[0.8em] pt-[0.3em]">
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60"><InstagramIcon className="w-[0.9em] h-[0.9em]" /></a>
+                    <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60"><XIcon className="w-[0.8em] h-[0.8em]" /></a>
+                </li>
+            </ul>
+        </nav>
     )
 }
