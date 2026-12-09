@@ -14,7 +14,7 @@ const SHAPES = ['楕円', '四角'] as const // 番号は変えない（0=楕円
 // 日本語の輪の書体を比べる（12/9 本人「游明朝、Songtiと比較したい」）。プレビューだけ切り替え
 const JA_FONTS = [['ring-ja', '游ゴシック'], ['ring-ja-mincho', '游明朝'], ['ring-ja-songti', 'Songti']] as const
 // 日本語の標語は2案を比べる（12/9 本人「肉体を捻転する。世界を降格させる。にしたらどうかな」）。プレビューだけ切り替え
-const JA_TEXTS = ['肉体を捻転せよ。現実を降格させよ。', '肉体を捻転する。現実を降格させる。'] as const // 12/9 本人「世界ではなく現実に変更」
+const JA_TEXTS = ['肉体を捻転せよ。現実を降格させよ。', '肉体を捻転する。現実を降格させる。', '全ての技術-可塑的な肉体たちへ.'] as const // 3つ目＝12/9 本人「全ての技術-可塑的な肉体たちへ.」「とも迷う」 // 12/9 本人「世界ではなく現実に変更」
 const EN_TEXT = 'TWIST THIS BODY ・ DEMOTE THIS REALITY ・ '
 const LAPS_TEXT = 3 // 一周に標語が何回入るか（12/9 本人「もっと小さく、2/3位」＝2→3）
 // 輪の動き（12/9 本人「回転速度をブラウンノイズ的に変える、カクカク移動するパターンの2つがみたい。1文字ずつたまに点滅」）
@@ -84,7 +84,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const f = Number(window.localStorage.getItem('ringFont') ?? 0)
         if (f >= 0 && f < JA_FONTS.length) setJf(f)
         const t = Number(window.localStorage.getItem('ringText') ?? 1)
-        if (t === 0 || t === 1) setTv(t)
+        if (t >= 0 && t < JA_TEXTS.length) setTv(t)
         try {
             const m = JSON.parse(window.localStorage.getItem('ringMotion') ?? 'null')
             if (m && typeof m === 'object') setMo({ ...MOTION0, ...m })
@@ -307,7 +307,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                     </button>
                     {lang === 'ja' && (<>
                         <span className="self-center opacity-70 ml-2 mr-1">標語</span>
-                        {['〜せよ', '〜する'].map((n, i) => (
+                        {['〜せよ', '〜する', '〜たちへ'].map((n, i) => (
                             <button key={n} onClick={() => setTv(i)}
                                 className={`px-2 py-1 rounded-full border border-white/60 ${i === tv ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>
                                 {n}
