@@ -180,30 +180,26 @@ const XIcon = ({ className }: { className?: string }) => (
 )
 
 // トップの写真の下に並べるメニュー（12/9）。3段：作品・CV ／ 告知・ステートメント・連絡先 ／ Instagram・X。言語の切り替えは右上
-// 書体（游ゴシック／Songti）と大きさは、プレビューだけ右下で選べる（12/9 本人「フォントサイズは選べるようにしたい」）
-const MENU_FONTS = [['', '游ゴシック'], ['font-chimeria', 'Songti']] as const
-const MENU_SIZES = [24, 30, 36, 44, 52] as const
+// 大きさ＝作品・CV 44px、ほか 30px（12/9 本人）。書体（游ゴシック／Songti）はプレビューだけ右下で選べる
+const MENU_FONTS = [['menu-gothic', '游ゴシック Bold'], ['font-chimeria', 'Songti']] as const
+// スマホでは 0.7 倍まで縮む
+const px = (n: number) => `clamp(${Math.round(n * 0.7)}px, ${n / 13}vw, ${n}px)`
+const ROW_SIZE = [44, 30]
 export const TopMenu = ({ lang }: { lang: string }) => {
     const by = (p: string) => navItems.find((i) => i.path === p)!
     const rows = [[by('works'), by('cv')], [by('upcoming'), by('statement'), by('contact')]]
     const [mf, setMf] = React.useState(0)
-    const [ms, setMs] = React.useState(36)
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
     React.useEffect(() => {
         const f = Number(window.localStorage.getItem('menuFont') ?? 0)
-        const z = Number(window.localStorage.getItem('menuSize') ?? 36)
         if (f === 0 || f === 1) setMf(f)
-        if ((MENU_SIZES as readonly number[]).includes(z)) setMs(z)
     }, [])
     const pickF = (i: number) => { setMf(i); window.localStorage.setItem('menuFont', String(i)) }
-    const pickS = (z: number) => { setMs(z); window.localStorage.setItem('menuSize', String(z)) }
-    // スマホでは 0.7 倍
-    const size = `clamp(${Math.round(ms * 0.7)}px, ${ms / 13}vw, ${ms}px)`
     return (
         <>
-            <nav aria-label="Main" className={cn("top-menu mix-blend-difference text-white -mt-2 mb-10", MENU_FONTS[mf][0])} style={{ fontSize: size }}>
+            <nav aria-label="Main" className={cn("top-menu mix-blend-difference text-white -mt-2 mb-10", MENU_FONTS[mf][0])} style={{ fontSize: px(30) }}>
                 {rows.map((row, r) => (
-                    <ul key={r} className="flex flex-wrap justify-center items-center gap-x-[1.2em] tracking-[0.08em] leading-[1.3]">
+                    <ul key={r} className="flex flex-wrap justify-center items-center gap-x-[1.2em] tracking-[0.08em] leading-[1.9]" style={{ fontSize: px(ROW_SIZE[r]) }}>
                         {row.map((item) => (
                             <li key={item.path}>
                                 <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
@@ -213,7 +209,7 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                         ))}
                     </ul>
                 ))}
-                <ul className="flex justify-center items-center gap-x-[1em] mt-[0.3em]">
+                <ul className="flex justify-center items-center gap-x-[1em] mt-[0.5em]">
                     <li>
                         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
                             <InstagramIcon className="w-[0.85em] h-[0.85em]" />
@@ -232,10 +228,6 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                     {MENU_FONTS.map(([, n], i) => (
                         <button key={n} onClick={() => pickF(i)}
                             className={`px-2 py-1 rounded-full border border-white/60 ${i === mf ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{n}</button>
-                    ))}
-                    {MENU_SIZES.map((z) => (
-                        <button key={z} onClick={() => pickS(z)}
-                            className={`px-2 py-1 rounded-full border border-white/60 ${z === ms ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{z}</button>
                     ))}
                 </div>
             )}

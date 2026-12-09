@@ -19,12 +19,12 @@ export function Veil() {
 
     useEffect(() => {
         const q = new URLSearchParams(window.location.search).get('veil')
-        const saved = window.localStorage.getItem('veil')
         const qs = new URLSearchParams(window.location.search).get('scale')
         const m = Number(qs ?? window.localStorage.getItem('scale') ?? 9)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (SCALES.some(([x]) => x === m)) setSc(m)
-        const n = Number(q ?? saved ?? 4)
+        // 12/9 本人「文字の下だけ不透明な黒」で決定＝ボタンは閉じた。?veil= で比べることだけ残す
+        const n = Number(q ?? 4)
         // 保存値は画面に出てから読む（サーバーの描画とずらさないため）
         if (n >= 0 && n < PATTERNS.length) setV(n)
     }, [])
@@ -59,17 +59,6 @@ export function Veil() {
                             className={`px-2 py-1 rounded-full border border-white/60 ${x === sc ? 'bg-white text-black' : 'bg-black/50 text-white'}`}
                         >
                             {name}
-                        </button>
-                    ))}
-                    <span className="basis-full h-0" />
-                    <span className="self-center opacity-70 mr-1">読みやすさ（トップ以外）</span>
-                    {PATTERNS.map((name, i) => (
-                        <button
-                            key={name}
-                            onClick={() => setV(i)}
-                            className={`px-2 py-1 rounded-full border border-white/60 ${i === v ? 'bg-white text-black' : 'bg-black/50 text-white'}`}
-                        >
-                            {i} {name}
                         </button>
                     ))}
                 </div>

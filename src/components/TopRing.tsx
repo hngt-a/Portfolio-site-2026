@@ -17,7 +17,38 @@ const TEXT = {
     en: 'TWIST THIS BODY ・ DEMOTE THIS REALITY ・ ',
 }
 const LAPS_TEXT = 3 // 一周に標語が何回入るか（12/9 本人「もっと小さく、2/3位」＝2→3）
-const SECONDS_PER_LAP = 60
+// 輪の動き（12/9 本人「回転速度をブラウンノイズ的に変える、カクカク移動するパターンの2つがみたい。1文字ずつたまに点滅」）
+// プレビューだけ左下「動き」で全部いじれる。決まったら既定値をここで書き換える
+const MODES = ['一定', 'ブラウン', 'カクカク'] as const
+type Motion = {
+    mode: number
+    lap: number // 基本の速さ＝1周の秒数
+    vol: number // ブラウン：ゆらぎの強さ
+    pull: number // ブラウン：基本の速さへ戻る力
+    rev: number // ブラウン：逆回転を許す（0/1）
+    step: number // カクカク：一歩の長さ（文字数）
+    hold: number // カクカク：止まる時間（ms）
+    move: number // カクカク：動く時間（ms。0＝瞬間移動）
+    jit: number // カクカク：止まる時間のばらつき（0〜1）
+    blink: number // 点滅：1秒あたりの回数（0＝点滅なし）
+    blen: number // 点滅：消えている時間（ms）
+    bn: number // 点滅：一度に消える文字数
+}
+const MOTION0: Motion = { mode: 0, lap: 60, vol: 1, pull: 0.5, rev: 0, step: 1, hold: 600, move: 0, jit: 0.5, blink: 0, blen: 120, bn: 1 }
+const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
+    // [キー, 名前, 最小, 最大, 刻み, どのモードで出すか]
+    ['lap', '1周の秒数', 5, 300, 1, [0, 1, 2]],
+    ['vol', 'ゆらぎの強さ', 0, 5, 0.1, [1]],
+    ['pull', '戻る力', 0, 3, 0.05, [1]],
+    ['rev', '逆回転あり', 0, 1, 1, [1]],
+    ['step', '一歩（文字）', 0.25, 8, 0.25, [2]],
+    ['hold', '止まる ms', 0, 4000, 10, [2]],
+    ['move', '動く ms', 0, 1500, 10, [2]],
+    ['jit', 'ばらつき', 0, 1, 0.05, [2]],
+    ['blink', '点滅 回/秒', 0, 20, 0.1, [0, 1, 2]],
+    ['blen', '点滅 ms', 20, 2000, 10, [0, 1, 2]],
+    ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2]],
+]
 
 export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const box = useRef<HTMLDivElement>(null)
@@ -28,6 +59,10 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const [shape, setShape] = useState(1) // 既定＝四角（12/9 本人「四角がどっちかというといい」）
     const [fs, setFs] = useState(28)
     const [jf, setJf] = useState(0)
+    const [mo, setMo] = useState<Motion>(MOTION0)
+    const moRef = useRef<Motion>(MOTION0)
+    const [panel, setPanel] = useState(false)
+    const textRef = useRef<SVGTextElement>(null)
     const [geo, setGeo] = useState({ W: 0, H: 0, d: '' })
     const [len, setLen] = useState(0)
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
@@ -38,11 +73,19 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         if (s === 0 || s === 1) setShape(s)
         const f = Number(window.localStorage.getItem('ringFont') ?? 0)
         if (f >= 0 && f < JA_FONTS.length) setJf(f)
+        try {
+            const m = JSON.parse(window.localStorage.getItem('ringMotion') ?? 'null')
+            if (m && typeof m === 'object') setMo({ ...MOTION0, ...m })
+        } catch { /* 読めなければ既定 */ }
     }, [])
     useEffect(() => {
         window.localStorage.setItem('topShape2', String(shape))
         window.localStorage.setItem('ringFont', String(jf))
     }, [shape, jf])
+    useEffect(() => {
+        moRef.current = mo
+        window.localStorage.setItem('ringMotion', JSON.stringify(mo))
+    }, [mo])
 
     // 写真の大きさから輪の道を作る（写真は箱の真ん中）
     useEffect(() => {
@@ -84,23 +127,61 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         else setLen(P)
     }, [geo, fs, lang, jf])
 
-    // 右回り：道は時計回りに引いてあるので、startOffset を増やす
+    // 右回り：道は時計回りに引いてあるので、startOffset を増やす。動き方は moRef（パネルでいじると即反映）
     useEffect(() => {
-        const tp = tpRef.current
-        if (!tp || !len) return
+        const tp = tpRef.current, tx = textRef.current
+        if (!tp || !tx || !len) return
         const unit = len / LAPS_TEXT
+        const chars = Array.from(tx.querySelectorAll('tspan'))
+        const charLen = unit / Math.max(1, TEXT[lang].length)
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
         let raf = 0, off = 0, last = performance.now()
+        let v = 1 // ブラウン：基本の速さに対する倍率
+        let phase: 'hold' | 'move' = 'hold', until = last, from = 0, to = 0, t0 = last
+        const off2 = new Map<Element, number>() // 点滅中の文字 → 戻す時刻
+        const gauss = () => Math.sqrt(-2 * Math.log(Math.random() || 1e-9)) * Math.cos(2 * Math.PI * Math.random())
         const tick = (now: number) => {
-            const dt = (now - last) / 1000
+            const m = moRef.current
+            const dt = Math.min(0.1, (now - last) / 1000)
             last = now
-            off = (off + (dt * len) / SECONDS_PER_LAP) % unit
+            const base = len / m.lap // px/秒
+            if (m.mode === 1) {
+                v += m.pull * (1 - v) * dt + m.vol * Math.sqrt(dt) * gauss()
+                if (!m.rev && v < 0) v = 0
+                off += base * v * dt
+            } else if (m.mode === 2) {
+                if (phase === 'hold' && now >= until) {
+                    phase = 'move'; from = off; to = off + m.step * charLen; t0 = now
+                }
+                if (phase === 'move') {
+                    const k = m.move <= 0 ? 1 : Math.min(1, (now - t0) / m.move)
+                    off = from + (to - from) * (k < 1 ? k * k * (3 - 2 * k) : 1)
+                    if (k >= 1) {
+                        phase = 'hold'
+                        until = now + m.hold * (1 + m.jit * (Math.random() * 2 - 1))
+                    }
+                }
+            } else {
+                off += base * dt
+            }
+            off = ((off % unit) + unit) % unit
+            if (m.mode === 2 && phase === 'move') { from = ((from % unit) + unit) % unit; to = from + m.step * charLen; if (off < from) off = from }
             tp.setAttribute('startOffset', String(off - unit))
+            // 点滅：1文字（〜数文字）ずつ、たまに消える
+            if (m.blink > 0 && chars.length && Math.random() < m.blink * dt) {
+                const i = Math.floor(Math.random() * chars.length)
+                for (let j = 0; j < m.bn; j++) {
+                    const c = chars[(i + j) % chars.length]
+                    c.setAttribute('opacity', '0')
+                    off2.set(c, now + m.blen)
+                }
+            }
+            for (const [c, t] of off2) if (now >= t) { c.removeAttribute('opacity'); off2.delete(c) }
             raf = requestAnimationFrame(tick)
         }
         raf = requestAnimationFrame(tick)
-        return () => cancelAnimationFrame(raf)
-    }, [len])
+        return () => { cancelAnimationFrame(raf); for (const c of off2.keys()) c.removeAttribute('opacity') }
+    }, [len, lang])
 
     const text = TEXT[lang]
     const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
@@ -131,14 +212,14 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                     {text}
                 </text>
                 {len > 0 && (
-                    <text className={fontClass} fontSize={fs} fill="#fff" dominantBaseline="middle">
+                    <text ref={textRef} className={fontClass} fontSize={fs} fill="#fff" dominantBaseline="middle">
                         <textPath
                             ref={tpRef}
                             href="#top-ring"
                             textLength={(len / LAPS_TEXT) * (LAPS_TEXT + 1)}
                             lengthAdjust="spacing"
                         >
-                            {text.repeat(LAPS_TEXT + 1)}
+                            {Array.from(text.repeat(LAPS_TEXT + 1)).map((ch, i) => <tspan key={i}>{ch}</tspan>)}
                         </textPath>
                     </text>
                 )}
@@ -153,6 +234,10 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                             {s}
                         </button>
                     ))}
+                    <button onClick={() => setPanel(!panel)}
+                        className={`ml-2 px-2 py-1 rounded-full border border-white/60 ${panel ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>
+                        動き {panel ? '▾' : '▸'}
+                    </button>
                     {lang === 'ja' && (<>
                         <span className="self-center opacity-70 ml-2 mr-1">書体</span>
                         {JA_FONTS.map(([, n], i) => (
@@ -162,6 +247,26 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                             </button>
                         ))}
                     </>)}
+                </div>
+            )}
+            {preview && panel && (
+                <div className="fixed left-3 bottom-12 z-50 w-[300px] max-w-[92vw] rounded-lg bg-black/85 border border-white/30 p-3 text-[11px] not-italic leading-tight">
+                    <div className="flex gap-1 mb-2">
+                        {MODES.map((n, i) => (
+                            <button key={n} onClick={() => setMo({ ...mo, mode: i })}
+                                className={`px-2 py-1 rounded-full border border-white/60 ${i === mo.mode ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>{n}</button>
+                        ))}
+                        <button onClick={() => setMo(MOTION0)} className="ml-auto px-2 py-1 rounded-full border border-white/30 opacity-70">戻す</button>
+                    </div>
+                    {SLIDERS.filter(([, , , , , ms]) => ms.includes(mo.mode)).map(([k, n, lo, hi, st]) => (
+                        <label key={k} className="flex items-center gap-2 py-[3px]">
+                            <span className="w-[78px] shrink-0 opacity-80">{n}</span>
+                            <input type="range" min={lo} max={hi} step={st} value={mo[k]}
+                                onChange={(e) => setMo({ ...mo, [k]: Number(e.target.value) })}
+                                className="flex-1 accent-white" />
+                            <span className="w-[40px] text-right tabular-nums">{mo[k]}</span>
+                        </label>
+                    ))}
                 </div>
             )}
         </div>
