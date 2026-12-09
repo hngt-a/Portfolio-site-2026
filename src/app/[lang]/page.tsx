@@ -31,7 +31,7 @@ export default async function TopPage({
 
     return (
         // トップ＝ランディング：写真のまわりを標語が回り、その下にメニュー（12/9）。作品一覧は /works へ
-        <section className="flex flex-col items-center select-none">
+        <section className="flex flex-col items-center select-none min-h-[calc(100svh-11rem)]">
             <h1 className="sr-only">TWIST THIS BODY / DEMOTE THIS REALITY — 肉体を捻転せよ。現実を降格させよ。</h1>
             <TopRing lang={safeLang} />
             <TopMenu lang={safeLang} />

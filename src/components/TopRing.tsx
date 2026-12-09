@@ -218,7 +218,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
 
     return (
-        <div ref={box} className="relative w-full min-h-[calc(100svh-25rem)] flex items-center justify-center">
+        <div ref={box} className="relative w-full flex-1 min-h-[52svh] flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 ref={img}

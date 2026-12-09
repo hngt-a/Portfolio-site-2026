@@ -179,12 +179,12 @@ const XIcon = ({ className }: { className?: string }) => (
     </svg>
 )
 
-// トップの写真の下に並べるメニュー（12/9）。3段：作品・CV ／ 告知・ステートメント・連絡先 ／ Instagram・X。言語の切り替えは右上
+// トップの写真の下に並べるメニュー（12/9）。2段：作品・CV ／ 告知・ステートメント・連絡先・Instagram・X。画面の下端に付く。言語の切り替えは右上
 // 大きさ＝作品・CV 44px、ほか 30px（12/9 本人）。書体（游ゴシック／Songti）はプレビューだけ右下で選べる
 const MENU_FONTS = [['menu-gothic', '游ゴシック Bold'], ['font-chimeria', 'Songti']] as const
 // スマホでは 0.7 倍まで縮む
 const px = (n: number) => `clamp(${Math.round(n * 0.7)}px, ${n / 13}vw, ${n}px)`
-const ROW_SIZE = [44, 30]
+const ROW_SIZE = [36, 24] // 12/9 本人「もうちょい小さく」（44/30→36/24）
 export const TopMenu = ({ lang }: { lang: string }) => {
     const by = (p: string) => navItems.find((i) => i.path === p)!
     const rows = [[by('works'), by('cv')], [by('upcoming'), by('statement'), by('contact')]]
@@ -197,7 +197,7 @@ export const TopMenu = ({ lang }: { lang: string }) => {
     const pickF = (i: number) => { setMf(i); window.localStorage.setItem('menuFont', String(i)) }
     return (
         <>
-            <nav aria-label="Main" className={cn("top-menu mix-blend-difference text-white -mt-2 mb-10", MENU_FONTS[mf][0])} style={{ fontSize: px(30) }}>
+            <nav aria-label="Main" className={cn("top-menu mix-blend-difference text-white mt-10 mb-2", MENU_FONTS[mf][0])} style={{ fontSize: px(24) }}>
                 {rows.map((row, r) => (
                     <ul key={r} className="flex flex-wrap justify-center items-center gap-x-[1.2em] tracking-[0.08em] leading-[1.9]" style={{ fontSize: px(ROW_SIZE[r]) }}>
                         {row.map((item) => (
@@ -207,20 +207,20 @@ export const TopMenu = ({ lang }: { lang: string }) => {
                                 </Link>
                             </li>
                         ))}
+                        {r === 1 && (<>
+                            <li>
+                                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
+                                    <InstagramIcon className="w-[0.9em] h-[0.9em]" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60">
+                                    <XIcon className="w-[0.8em] h-[0.8em]" />
+                                </a>
+                            </li>
+                        </>)}
                     </ul>
                 ))}
-                <ul className="flex justify-center items-center gap-x-[1em] mt-[0.5em]">
-                    <li>
-                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
-                            <InstagramIcon className="w-[0.85em] h-[0.85em]" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="block hover:opacity-60">
-                            <XIcon className="w-[0.75em] h-[0.75em]" />
-                        </a>
-                    </li>
-                </ul>
             </nav>
             {preview && (
                 <div className="fixed right-3 bottom-24 z-50 flex flex-wrap justify-end gap-1 text-[11px] not-italic">
