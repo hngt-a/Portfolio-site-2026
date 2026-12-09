@@ -12,7 +12,7 @@ function cn(...inputs: ClassValue[]) {
 
 const navItems = [
     { label: 'Upcoming', path: 'upcoming' },
-    { label: 'Works', path: '' },
+    { label: 'Works', path: 'works' },
     { label: 'CV', path: 'cv' },
     { label: 'Statement', path: 'statement' },
     { label: 'Contact', path: 'contact' },
@@ -47,6 +47,9 @@ export const Navigation = ({ lang }: { lang: string }) => {
         setIsOpen(false)
     }, [pathname])
 
+    // トップ（ランディング）では右上のメニューを出さない。メニューは写真の下（TopMenu）
+    const isTop = /^\/[a-z]{2}\/?$/.test(pathname)
+
     return (
         <>
             <nav className="w-full py-6 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0 mix-blend-difference text-white">
@@ -57,10 +60,10 @@ export const Navigation = ({ lang }: { lang: string }) => {
                 </div>
 
                 {/* DESKTOP MENU (> 700px) */}
-                <ul className="hidden min-[740px]:flex gap-4 text-sm items-center">
+                <ul className={cn("hidden gap-4 text-sm items-center", !isTop && "min-[740px]:flex")}>
                     {navItems.map((item) => {
                         const href = item.path === '' ? `/${lang}` : `/${lang}/${item.path}`
-                        const isActive = pathname === href || (item.path === '' && pathname === `/${lang}/`)
+                        const isActive = pathname === href || pathname.startsWith(href + '/')
 
                         return (
                             <li key={item.path}>
@@ -101,7 +104,7 @@ export const Navigation = ({ lang }: { lang: string }) => {
 
                 {/* MOBILE TOGGLE (<= 700px) */}
                 <button
-                    className="min-[740px]:hidden z-50 relative p-2"
+                    className={cn("min-[740px]:hidden z-50 relative p-2", isTop && "hidden")}
                     onClick={() => setIsOpen(!isOpen)}
                     aria-label="Toggle menu"
                 >
@@ -123,7 +126,7 @@ export const Navigation = ({ lang }: { lang: string }) => {
                 <ul className="flex flex-col items-center gap-8 text-xl">
                     {navItems.map((item) => {
                         const href = item.path === '' ? `/${lang}` : `/${lang}/${item.path}`
-                        const isActive = pathname === href || (item.path === '' && pathname === `/${lang}/`)
+                        const isActive = pathname === href || pathname.startsWith(href + '/')
 
                         return (
                             <li key={item.path}>
@@ -163,5 +166,33 @@ export const Navigation = ({ lang }: { lang: string }) => {
                 </ul>
             </div>
         </>
+    )
+}
+
+// トップの写真の下に並べるメニュー（12/9）。言語の切り替えもここに
+export const TopMenu = ({ lang }: { lang: string }) => {
+    const other = lang === 'en' ? 'ja' : 'en'
+    return (
+        <nav aria-label="Main" className="mix-blend-difference text-white -mt-4 mb-10">
+            <ul className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm md:text-base tracking-[0.12em]">
+                {navItems.map((item) => (
+                    <li key={item.path}>
+                        <Link href={`/${lang}/${item.path}`} className="px-1 hover:bg-white hover:text-black transition-all">
+                            {item.label}
+                        </Link>
+                    </li>
+                ))}
+                <li>
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="block hover:opacity-60">
+                        <InstagramIcon className="w-5 h-5" />
+                    </a>
+                </li>
+                <li>
+                    <Link href={`/${other}`} className="border border-white rounded-full w-8 h-8 flex items-center justify-center text-xs hover:bg-white hover:text-black transition-all">
+                        {other.toUpperCase()}
+                    </Link>
+                </li>
+            </ul>
+        </nav>
     )
 }

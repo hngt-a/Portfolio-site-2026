@@ -11,7 +11,7 @@ const PHOTOS = [
     { src: '/top/chimeria-room.jpg', w: 1800, h: 1347, name: '黄色い部屋', alt: 'CHIMERIA' },
     { src: '/top/chimeria-stage.jpg', w: 1800, h: 1200, name: '白い体', alt: 'CHIMERIA' },
 ] as const
-const SHAPES = ['楕円', '四角'] as const
+const SHAPES = ['楕円', '四角'] as const // 番号は変えない（0=楕円 1=四角）
 const TEXT = {
     ja: '肉体を捻転せよ。現実を降格させよ。',
     en: 'TWIST THIS BODY ・ DEMOTE THIS REALITY ・ ',
@@ -25,7 +25,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const tpRef = useRef<SVGTextPathElement>(null)
     const unitRef = useRef<SVGTextElement>(null)
     const [pi, setPi] = useState(0)
-    const [shape, setShape] = useState(0)
+    const [shape, setShape] = useState(1) // 既定＝四角（12/9 本人「四角がどっちかというといい」）
     const [geo, setGeo] = useState({ W: 0, H: 0, d: '', fs: 20 })
     const [reps, setReps] = useState({ n: 0, len: 0 })
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
@@ -34,14 +34,14 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     // 保存した選択を読む（画面に出てから）
     useEffect(() => {
         const p = Number(window.localStorage.getItem('topPhoto') ?? 0)
-        const s = Number(window.localStorage.getItem('topShape') ?? 0)
+        const s = Number(window.localStorage.getItem('topShape2') ?? 1)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (p === 0 || p === 1) setPi(p)
         if (s === 0 || s === 1) setShape(s)
     }, [])
     useEffect(() => {
         window.localStorage.setItem('topPhoto', String(pi))
-        window.localStorage.setItem('topShape', String(shape))
+        window.localStorage.setItem('topShape2', String(shape))
     }, [pi, shape])
 
     // 写真の大きさから輪の道を作る
@@ -53,7 +53,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
             // 写真は箱の真ん中に置いてあるので、位置は箱から決める（測る時期のずれを避ける）
             const w = im.clientWidth, h = im.clientHeight
             const x0 = (W - w) / 2, y0 = (H - h) / 2
-            const fs = Math.max(14, Math.min(28, Math.min(W, H) * 0.032))
+            // 12/9 本人「フォントサイズ大きくして回そう」＝前の約2倍
+            const fs = Math.max(22, Math.min(54, Math.min(W, H) * 0.064))
             const cx = x0 + w / 2, cy = y0 + h / 2
             let d = ''
             if (shape === 0) {
@@ -110,7 +111,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const fontClass = lang === 'ja' ? 'ring-ja' : 'ring-en'
 
     return (
-        <div ref={box} className="relative w-full min-h-[calc(100svh-9rem)] flex items-center justify-center">
+        <div ref={box} className="relative w-full min-h-[calc(100svh-14rem)] flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 ref={img}
@@ -118,7 +119,7 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                 width={photo.w}
                 height={photo.h}
                 alt={photo.alt}
-                className="block h-auto w-auto max-h-[58svh] max-w-[78vw] md:max-w-[70%] select-none"
+                className="block h-auto w-auto max-h-[50svh] max-w-[70vw] md:max-w-[60%] select-none"
                 draggable={false}
             />
             <svg

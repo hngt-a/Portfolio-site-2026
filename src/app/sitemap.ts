@@ -5,7 +5,7 @@ import { getWorkItems } from '@/lib/content'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const langs = ['ja', 'en'] as const
-    const paths = ['', ...Object.keys(STATIC_PAGE_TITLES).map((s) => `/${s}`)]
+    const paths = ['', '/works', ...Object.keys(STATIC_PAGE_TITLES).map((s) => `/${s}`)]
 
     for (const w of getWorkItems('ja')) paths.push(`/works/${w.slug}`)
 
