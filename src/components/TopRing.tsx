@@ -12,10 +12,9 @@ const PHOTO = { src: '/top/chimeria-stage-square.jpg', w: 1600, h: 1600, alt: 'C
 const SHAPES = ['楕円', '四角'] as const // 番号は変えない（0=楕円 1=四角）
 // 日本語の輪の書体を比べる（12/9 本人「游明朝、Songtiと比較したい」）。プレビューだけ切り替え
 const JA_FONTS = [['ring-ja', '游ゴシック'], ['ring-ja-mincho', '游明朝'], ['ring-ja-songti', 'Songti']] as const
-const TEXT = {
-    ja: '肉体を捻転せよ。現実を降格させよ。',
-    en: 'TWIST THIS BODY ・ DEMOTE THIS REALITY ・ ',
-}
+// 日本語の標語は2案を比べる（12/9 本人「肉体を捻転する。世界を降格させる。にしたらどうかな」）。プレビューだけ切り替え
+const JA_TEXTS = ['肉体を捻転せよ。現実を降格させよ。', '肉体を捻転する。世界を降格させる。'] as const
+const EN_TEXT = 'TWIST THIS BODY ・ DEMOTE THIS REALITY ・ '
 const LAPS_TEXT = 3 // 一周に標語が何回入るか（12/9 本人「もっと小さく、2/3位」＝2→3）
 // 輪の動き（12/9 本人「回転速度をブラウンノイズ的に変える、カクカク移動するパターンの2つがみたい。1文字ずつたまに点滅」）
 // プレビューだけ左下「動き」で全部いじれる。決まったら既定値をここで書き換える
@@ -34,9 +33,10 @@ type Motion = {
     blen: number // 点滅：消えている時間（ms）
     bn: number // 点滅：一度に消える文字数
     bon: number // 点滅のオン・オフ（12/9 本人「明滅もトグルしたい」）
+    skew: number // 文字の傾き（度）。12/9 本人「ありえないくらいイタリックにする」
 }
 // 既定＝12/9 19:29 本人のパネルの値（ブラウン・14秒・ゆらぎ5・戻る力3・逆回転あり・点滅20回/秒・290ms・1文字）
-const MOTION0: Motion = { mode: 1, lap: 14, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 20, blen: 290, bn: 1, bon: 1 }
+const MOTION0: Motion = { mode: 1, lap: 14, vol: 5, pull: 3, rev: 1, step: 1, hold: 600, move: 0, jit: 0.5, blink: 20, blen: 290, bn: 1, bon: 1, skew: 40 }
 const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     // [キー, 名前, 最小, 最大, 刻み, どのモードで出すか]
     ['lap', '1周の秒数', 2, 300, 1, [0, 1, 2, 3]],
@@ -50,13 +50,13 @@ const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     ['blink', '点滅 回/秒', 0, 60, 0.1, [0, 1, 2, 3, 4]],
     ['blen', '点滅 ms', 20, 2000, 10, [0, 1, 2, 3, 4]],
     ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2, 3, 4]],
+    ['skew', '傾き（度）', -10, 75, 1, [0, 1, 2, 3, 4]],
 ]
 
 export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const box = useRef<HTMLDivElement>(null)
     const img = useRef<HTMLImageElement>(null)
     const pathRef = useRef<SVGPathElement>(null)
-    const tpRef = useRef<SVGTextPathElement>(null)
     const unitRef = useRef<SVGTextElement>(null)
     const [shape, setShape] = useState(1) // 既定＝四角（12/9 本人「四角がどっちかというといい」）
     const [fs, setFs] = useState(28)
@@ -64,10 +64,12 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     const [mo, setMo] = useState<Motion>(MOTION0)
     const moRef = useRef<Motion>(MOTION0)
     const [panel, setPanel] = useState(false)
-    const textRef = useRef<SVGTextElement>(null)
+    const textRef = useRef<SVGGElement>(null)
+    const [tv, setTv] = useState(1) // 標語の案（0=〜せよ 1=〜する）
     const [geo, setGeo] = useState({ W: 0, H: 0, d: '' })
     const [len, setLen] = useState(0)
     const preview = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
+    const text = lang === 'ja' ? JA_TEXTS[tv] : EN_TEXT
 
     useEffect(() => {
         const s = Number(window.localStorage.getItem('topShape2') ?? 1)
@@ -75,6 +77,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         if (s === 0 || s === 1) setShape(s)
         const f = Number(window.localStorage.getItem('ringFont') ?? 0)
         if (f >= 0 && f < JA_FONTS.length) setJf(f)
+        const t = Number(window.localStorage.getItem('ringText') ?? 1)
+        if (t === 0 || t === 1) setTv(t)
         try {
             const m = JSON.parse(window.localStorage.getItem('ringMotion') ?? 'null')
             if (m && typeof m === 'object') setMo({ ...MOTION0, ...m })
@@ -83,7 +87,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
     useEffect(() => {
         window.localStorage.setItem('topShape2', String(shape))
         window.localStorage.setItem('ringFont', String(jf))
-    }, [shape, jf])
+        window.localStorage.setItem('ringText', String(tv))
+    }, [shape, jf, tv])
     useEffect(() => {
         moRef.current = mo
         window.localStorage.setItem('ringMotion', JSON.stringify(mo))
@@ -127,16 +132,32 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const want = fs * (P / LAPS_TEXT) / U
         if (Math.abs(want - fs) / fs > 0.02) setFs(Math.max(12, Math.min(72, want)))
         else setLen(P)
-    }, [geo, fs, lang, jf])
+    }, [geo, fs, lang, jf, tv])
 
     // 右回り：道は時計回りに引いてあるので、startOffset を増やす。動き方は moRef（パネルでいじると即反映）
     useEffect(() => {
-        const tp = tpRef.current, tx = textRef.current
-        if (!tp || !tx || !len) return
+        const p = pathRef.current, u = unitRef.current, g = textRef.current
+        if (!p || !u || !g || !len) return
         const unit = len / LAPS_TEXT
-        const chars = Array.from(tx.querySelectorAll('tspan'))
-        const charLen = unit / Math.max(1, TEXT[lang].length)
-        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+        const chars = Array.from(g.querySelectorAll('text'))
+        const n = text.length
+        const charLen = unit / Math.max(1, n)
+        // 1文字ずつ置く（傾けるため textPath をやめた）。文字幅を測って、標語1回ぶんが道の 1/LAPS に収まるよう字間を広げる
+        const w = Array.from(text).map((_, i) => { try { return u.getSubStringLength(i, 1) } catch { return charLen } })
+        const sc = unit / (w.reduce((a, b) => a + b, 0) || 1)
+        const ctr: number[] = []
+        let acc = 0
+        for (const x of w) { ctr.push(acc + (x * sc) / 2); acc += x * sc }
+        const place = (shown: number, skew: number) => {
+            for (let k = 0; k < chars.length; k++) {
+                const c = Math.floor(k / n), i = k % n
+                const d = (((shown + c * unit + ctr[i]) % len) + len) % len
+                const a = p.getPointAtLength(d), b = p.getPointAtLength((d + 0.5) % len)
+                const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
+                chars[k].setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang}) skewX(${-skew})`)
+            }
+        }
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { place(0, moRef.current.skew); return }
         let raf = 0, off = 0, last = performance.now()
         let v = 1 // ブラウン：基本の速さに対する倍率
         let vo = 0 // ブラウン＋カクカク：見えない「本当の位置」。見える位置はこれに一歩ずつ追いつく
@@ -145,12 +166,13 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         const gauss = () => Math.sqrt(-2 * Math.log(Math.random() || 1e-9)) * Math.cos(2 * Math.PI * Math.random())
         const tick = (now: number) => {
             const m = moRef.current
-            const dt = Math.min(0.1, (now - last) / 1000)
+            const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)) // 最初の1コマは now < last のことがある（負だとブラウンが NaN になって止まる）
             last = now
             const base = len / m.lap // px/秒
             if (m.mode === 1 || m.mode === 3) {
                 v += m.pull * (1 - v) * dt + m.vol * Math.sqrt(dt) * gauss()
                 if (!m.rev && v < 0) v = 0
+                if (!Number.isFinite(v)) v = 1
             }
             if (m.mode === 4) { /* 静止 */ }
             else if (m.mode === 0) off += base * dt
@@ -174,8 +196,9 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                     }
                 }
             }
+            if (!Number.isFinite(off) || !Number.isFinite(vo)) { off = 0; vo = 0 }
             const shown = ((off % unit) + unit) % unit
-            tp.setAttribute('startOffset', String(shown - unit))
+            place(shown, m.skew)
             // 点滅：1文字（〜数文字）ずつ、たまに消える
             if (m.bon && m.blink > 0 && chars.length && Math.random() < m.blink * dt) {
                 const i = Math.floor(Math.random() * chars.length)
@@ -190,9 +213,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
         }
         raf = requestAnimationFrame(tick)
         return () => { cancelAnimationFrame(raf); for (const c of off2.keys()) c.removeAttribute('opacity') }
-    }, [len, lang])
+    }, [len, lang, text])
 
-    const text = TEXT[lang]
     const fontClass = lang === 'ja' ? JA_FONTS[jf][0] : 'ring-en'
 
     return (
@@ -221,16 +243,11 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                     {text}
                 </text>
                 {len > 0 && (
-                    <text ref={textRef} className={fontClass} fontSize={fs} fill="#fff" dominantBaseline="middle">
-                        <textPath
-                            ref={tpRef}
-                            href="#top-ring"
-                            textLength={(len / LAPS_TEXT) * (LAPS_TEXT + 1)}
-                            lengthAdjust="spacing"
-                        >
-                            {Array.from(text.repeat(LAPS_TEXT + 1)).map((ch, i) => <tspan key={i}>{ch}</tspan>)}
-                        </textPath>
-                    </text>
+                    <g ref={textRef} className={fontClass} fontSize={fs} fill="#fff" style={{ fontStyle: 'normal' }}>
+                        {Array.from(text.repeat(LAPS_TEXT)).map((ch, i) => (
+                            <text key={i} textAnchor="middle" dominantBaseline="middle">{ch}</text>
+                        ))}
+                    </g>
                 )}
             </svg>
 
@@ -248,6 +265,13 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                         動き {panel ? '▾' : '▸'}
                     </button>
                     {lang === 'ja' && (<>
+                        <span className="self-center opacity-70 ml-2 mr-1">標語</span>
+                        {['〜せよ', '〜する'].map((n, i) => (
+                            <button key={n} onClick={() => setTv(i)}
+                                className={`px-2 py-1 rounded-full border border-white/60 ${i === tv ? 'bg-white text-black' : 'bg-black/50 text-white'}`}>
+                                {n}
+                            </button>
+                        ))}
                         <span className="self-center opacity-70 ml-2 mr-1">書体</span>
                         {JA_FONTS.map(([, n], i) => (
                             <button key={n} onClick={() => setJf(i)}
