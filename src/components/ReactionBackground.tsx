@@ -8,7 +8,10 @@ import { useEffect, useRef } from 'react'
 // WebGL2 が無い時は下の静止画（グラデーション）が見える。動きを減らす設定・重い端末では、育てた1枚で止める。
 
 const F = 0.078, K = 0.061, VA = 0.35, ADV = 0.3, VOR = 0.15 * 0.25
-const SZ = 6 // 画面の 1/6 で計算して引き伸ばす（模様 特大）
+// 画面の 1/SZ で計算して引き伸ばす。大きいほど模様が大きい。既定 9（本人「もっと模様拡大したい」12/9）。
+// プレビューでは Veil.tsx の切り替えが html の data-scale に書く
+const SZ_DEFAULT = 9
+const sz = () => Number(document.documentElement.dataset.scale) || SZ_DEFAULT
 const SPEED = 0.02 // 本人「早さ0.02くらいがいいかも」12/9
 const LEVELS = 2
 
@@ -161,8 +164,9 @@ export function ReactionBackground({ src = '/bg-gradient.jpg' }: { src?: string 
         const alloc = () => {
             tex.forEach(t => gl.deleteTexture(t))
             fb.forEach(f => gl.deleteFramebuffer(f))
-            SW = Math.max(64, Math.round(window.innerWidth / SZ))
-            SH = Math.max(64, Math.round(window.innerHeight / SZ))
+            const SZ = sz()
+            SW = Math.max(48, Math.round(window.innerWidth / SZ))
+            SH = Math.max(48, Math.round(window.innerHeight / SZ))
             tex = []; fb = []
             for (let i = 0; i < 2; i++) { const [t, f] = mk(); tex.push(t); fb.push(f) }
             cur = 0
@@ -247,8 +251,12 @@ export function ReactionBackground({ src = '/bg-gradient.jpg' }: { src?: string 
         }
         document.addEventListener('visibilitychange', vis)
         // 読みやすさを切り替えた時、止まっていても描き直す
-        const mo = new MutationObserver(() => draw())
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-veil', 'data-top'] })
+        let lastSZ = sz()
+        const mo = new MutationObserver(() => {
+            if (sz() !== lastSZ) { lastSZ = sz(); alloc() }
+            draw()
+        })
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-veil', 'data-top', 'data-scale'] })
 
         return () => {
             alive = false
