@@ -19,7 +19,7 @@ const TEXT = {
 const LAPS_TEXT = 3 // 一周に標語が何回入るか（12/9 本人「もっと小さく、2/3位」＝2→3）
 // 輪の動き（12/9 本人「回転速度をブラウンノイズ的に変える、カクカク移動するパターンの2つがみたい。1文字ずつたまに点滅」）
 // プレビューだけ左下「動き」で全部いじれる。決まったら既定値をここで書き換える
-const MODES = ['一定', 'ブラウン', 'カクカク', 'ブラウン＋カクカク'] as const
+const MODES = ['一定', 'ブラウン', 'カクカク', 'ブラウン＋カクカク', '静止'] as const // 静止＝回さず点滅だけ（12/9 本人「回転させずに。明滅するだけ」）
 type Motion = {
     mode: number
     lap: number // 基本の速さ＝1周の秒数
@@ -47,9 +47,9 @@ const SLIDERS: [keyof Motion, string, number, number, number, number[]][] = [
     ['hold', '止まる ms', 0, 4000, 10, [2, 3]],
     ['move', '動く ms', 0, 1500, 10, [2, 3]],
     ['jit', 'ばらつき', 0, 1, 0.05, [2, 3]],
-    ['blink', '点滅 回/秒', 0, 60, 0.1, [0, 1, 2, 3]],
-    ['blen', '点滅 ms', 20, 2000, 10, [0, 1, 2, 3]],
-    ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2, 3]],
+    ['blink', '点滅 回/秒', 0, 60, 0.1, [0, 1, 2, 3, 4]],
+    ['blen', '点滅 ms', 20, 2000, 10, [0, 1, 2, 3, 4]],
+    ['bn', '点滅 文字数', 1, 8, 1, [0, 1, 2, 3, 4]],
 ]
 
 export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
@@ -152,7 +152,8 @@ export function TopRing({ lang }: { lang: 'ja' | 'en' }) {
                 v += m.pull * (1 - v) * dt + m.vol * Math.sqrt(dt) * gauss()
                 if (!m.rev && v < 0) v = 0
             }
-            if (m.mode === 0) off += base * dt
+            if (m.mode === 4) { /* 静止 */ }
+            else if (m.mode === 0) off += base * dt
             else if (m.mode === 1) off += base * v * dt
             else {
                 const q = m.step * charLen
