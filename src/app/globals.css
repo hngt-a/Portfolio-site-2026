@@ -1,9 +1,16 @@
 @import "tailwindcss";
 
+/* 和文だけ游ゴシック Bold を当てるための別名（Arial に無い文字＝日本語がここに落ちる） */
+@font-face {
+  font-family: "YuGothicBold";
+  src: local("YuGothic-Bold"), local("Yu Gothic Bold"), local("YuGothic Bold"), local("游ゴシック Bold");
+}
+
 :root {
   --font-pinyon: 'Pinyon Script', cursive;
   /* Noto Sans JP as primary for EVERYTHING */
-  --font-base: var(--font-noto), "Noto Sans JP", sans-serif;
+  /* 欧文＝Arial／和文＝游ゴシック Bold（無い端末は Noto Sans JP） */
+  --font-base: Arial, "YuGothicBold", var(--font-noto), "Noto Sans JP", sans-serif;
 }
 
 body {
@@ -235,3 +242,8 @@ a:hover {
 .md-body td:first-child, .md-body th:first-child { white-space: nowrap; width: 1%; }
 .md-body table { table-layout: auto; }
 .md-body p, .md-body li, .md-body td, .md-body a { overflow-wrap: anywhere; }
+
+/* CHIMERIA の書体（トップの標語） */
+.font-chimeria, .font-chimeria * {
+  font-family: "Songti TC", "Songti SC", var(--font-serif-tc), "Noto Serif TC", PMingLiU, MingLiU, SimSun, "Hiragino Mincho ProN", serif !important;
+}

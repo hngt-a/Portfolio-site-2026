@@ -1,4 +1,5 @@
 import { Navigation } from '@/components/Navigation'
+import { WarpBackground } from '@/components/WarpBackground'
 
 export default async function LangLayout({
     children,
@@ -10,11 +11,8 @@ export default async function LangLayout({
     const { lang } = await params
     return (
         <div className="min-h-screen text-white selection:bg-[#39ff14] selection:text-black font-sans">
-            {/* Fixed Background Layer */}
-            <div
-                className="fixed inset-0 z-[-2] bg-center bg-no-repeat bg-[length:100%_100%]"
-                style={{ backgroundImage: 'url(/bg-gradient.jpg)' }}
-            />
+            {/* Fixed Background Layer（グラデーションを WebGL でうねらせる） */}
+            <WarpBackground />
 
             <div className="fixed inset-0 z-[-1] bg-black/20" />
 
